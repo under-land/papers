@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Three multi-objective optimizers across extended rho-MNK, DBMOPP, BBOB-pair, and CEC 2009 UF designs</title>
+<style>html,body{margin:0;height:100%;font-family:system-ui}header{height:58px;padding:10px 18px;background:#172033;color:white;display:flex;gap:14px;align-items:center}select{padding:7px}iframe{border:0;width:100%;height:calc(100% - 58px)}</style></head>
+<body><header><strong>OBN graph artifact</strong><select id="artifact"><option value="algorithm_graph_metric_correlations/archive_genome__centroid.html" selected>archive genome  centroid</option><option value="algorithm_graph_metric_correlations/archive_genome__minimum_pairwise.html">archive genome  minimum pairwise</option><option value="algorithm_graph_metric_correlations/archive_genome__sinkhorn.html">archive genome  sinkhorn</option><option value="algorithm_graph_metric_correlations/archive_genome__symmetric_chamfer.html">archive genome  symmetric chamfer</option><option value="algorithm_graph_metric_correlations/archive_genome__symmetric_hausdorff.html">archive genome  symmetric hausdorff</option><option value="algorithm_graph_metric_correlations/archive_objective__centroid.html">archive objective  centroid</option><option value="algorithm_graph_metric_correlations/archive_objective__minimum_pairwise.html">archive objective  minimum pairwise</option><option value="algorithm_graph_metric_correlations/archive_objective__sinkhorn.html">archive objective  sinkhorn</option><option value="algorithm_graph_metric_correlations/archive_objective__symmetric_chamfer.html">archive objective  symmetric chamfer</option><option value="algorithm_graph_metric_correlations/archive_objective__symmetric_hausdorff.html">archive objective  symmetric hausdorff</option><option value="algorithm_graph_metric_correlations/population_genome__centroid.html">population genome  centroid</option><option value="algorithm_graph_metric_correlations/population_genome__earth_mover.html">population genome  earth mover</option><option value="algorithm_graph_metric_correlations/population_genome__minimum_pairwise.html">population genome  minimum pairwise</option><option value="algorithm_graph_metric_correlations/population_genome__sinkhorn.html">population genome  sinkhorn</option><option value="algorithm_graph_metric_correlations/population_genome__symmetric_chamfer.html">population genome  symmetric chamfer</option><option value="algorithm_graph_metric_correlations/population_genome__symmetric_hausdorff.html">population genome  symmetric hausdorff</option><option value="algorithm_graph_metric_correlations/population_objective__centroid.html">population objective  centroid</option><option value="algorithm_graph_metric_correlations/population_objective__earth_mover.html">population objective  earth mover</option><option value="algorithm_graph_metric_correlations/population_objective__minimum_pairwise.html">population objective  minimum pairwise</option><option value="algorithm_graph_metric_correlations/population_objective__sinkhorn.html">population objective  sinkhorn</option><option value="algorithm_graph_metric_correlations/population_objective__symmetric_chamfer.html">population objective  symmetric chamfer</option><option value="algorithm_graph_metric_correlations/population_objective__symmetric_hausdorff.html">population objective  symmetric hausdorff</option><option value="algorithm_graph_metric_correlations/stn_moo__weighted_tchebycheff.html">stn moo  weighted tchebycheff</option></select></header>
+<iframe id="view" src="algorithm_graph_metric_correlations/archive_genome__centroid.html" title="Correlation analysis"></iframe>
+<script>
+const s=document.getElementById('artifact'),view=document.getElementById('view');
+let correlationColors=null;
+function restoreColorSetting() {
+  if (correlationColors===null || !view.contentWindow) return;
+  view.contentWindow.postMessage({
+    type:'alice-correlation-colors-apply',checked:correlationColors
+  },'*');
+}
+s.addEventListener('change',()=>{view.src=s.value;});
+view.addEventListener('load',restoreColorSetting);
+window.addEventListener('message',event=>{
+  if (event.source!==view.contentWindow || !event.data) return;
+  if (event.data.type==='alice-correlation-colors-state') {
+    correlationColors=!!event.data.checked;
+  } else if (event.data.type==='alice-correlation-colors-ready') {
+    restoreColorSetting();
+  }
+});
+</script></body></html>

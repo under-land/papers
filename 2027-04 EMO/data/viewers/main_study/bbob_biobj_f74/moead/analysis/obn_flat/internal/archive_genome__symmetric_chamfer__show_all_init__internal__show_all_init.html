@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>moead: Internal OBN · Archive · genome · Symmetric Chamfer · show_all_init · spot-000001 · show_all_init · internal flat OBN</title>
+<style>
+:root{color-scheme:light;--ink:#16263c;--muted:#54657c;--line:#d5dfeb;--paper:#f4f7fb;--panel:#fff;--focus:#1769b5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--panel)}h1{font-size:19px;margin:0;font-weight:650}header p{margin:2px 0 0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:calc(100vh - 72px)}.scene{position:relative;height:calc(100vh - 80px);min-height:650px;overflow:hidden;background:#fff}.scene svg{display:block;width:100%;height:100%;background:#fff}.scene .edge{fill:none;stroke:#536780}.scene .roundel{cursor:help}.scene .edge:hover,.scene .edge:focus-visible{stroke:#174c85;opacity:1!important}.plot-frame{fill:none;stroke:#91a3b8;stroke-width:1.2;pointer-events:none}.axis-label{fill:#52667f;font:600 13px system-ui;pointer-events:none}.axis-value{fill:#52667f;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;pointer-events:none}
+.hint{position:absolute;left:18px;bottom:14px;color:#4a5d75;background:#fffffff0;padding:5px 9px;border-radius:5px;pointer-events:none}.tooltip{position:absolute;display:none;z-index:5;max-width:300px;padding:9px 11px;background:#15253cea;color:white;border-radius:7px;pointer-events:none;box-shadow:0 5px 18px #16263c33}
+aside{border-left:1px solid var(--line);padding:18px 20px 28px;background:var(--panel);overflow:auto}aside h2{font-size:16px;margin:4px 0 8px}aside h3{font-size:14px;margin:21px 0 7px}aside p{margin:7px 0;color:var(--muted)}.sidebar-top{display:flex;justify-content:flex-end;margin-bottom:12px}.sidebar-top button{font-weight:650}.stats{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;padding:10px 0;border-block:1px solid var(--line)}.stats strong{display:block;font-size:17px}.stats span{font-size:12px;color:var(--muted)}
+label.control{display:block;margin:15px 0 6px;font-weight:600}.control-value{float:right;font-weight:400;color:var(--muted)}input[type=range]{width:100%;accent-color:#2563a6}input[type=number],select{width:100%;padding:7px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink)}.check{display:flex;align-items:center;gap:8px;margin:15px 0}.check input{width:17px;height:17px}.legend{height:14px;border-radius:3px;background:linear-gradient(90deg,#102a6b,#7b3d83,#ff3b30)}.legend-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.note{font-size:12px}.problem-note{display:block;width:100%;margin:0 0 14px;padding:10px 11px;text-align:left;line-height:1.45}.problem-description p{color:var(--ink)}.problem-description code{background:#eef3f8;padding:1px 4px;border-radius:3px}.problem-description a{color:#175cd3}
+button{padding:8px 11px;border:1px solid #90a7c1;border-radius:6px;background:#f4f8fc;color:#153a66;cursor:pointer}button:hover{background:#e5eef8}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.full{width:100%;margin-top:12px}dialog{border:1px solid var(--line);border-radius:9px;box-shadow:0 20px 50px #1b2b4555;max-width:min(780px,calc(100vw - 28px));max-height:calc(100vh - 28px);padding:20px 22px}dialog::backdrop{background:#172a4599}dialog h2{margin:0 0 9px}.dialog-head{display:flex;justify-content:space-between;gap:25px}.metrics{border-collapse:collapse;width:100%}.metrics th,.metrics td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--line)}.metrics td:last-child{text-align:right;font-variant-numeric:tabular-nums}.comparison-dialog{width:min(1500px,96vw);height:min(1100px,94vh);max-width:none;max-height:none;padding:0;overflow:hidden}.comparison-head{height:54px;padding:9px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.comparison-head h2{margin:0;font-size:17px}.comparison-dialog iframe{width:100%;height:calc(100% - 54px);border:0;background:#fff}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.scene{min-height:530px;height:65vh}aside{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<!-- OBN_THRESHOLD_LABELS_START -->
+<script data-obn-threshold-labels>
+(()=>{
+  'use strict';
+  const notation={estimate_init:'c̄/n',estimate_distance:'c̄/n',show_all_init:'min x₀ − x₀′'};
+  const latex={estimate_init:'\\overline{c}/n',estimate_distance:'\\overline{c}/n',show_all_init:"\\min x_0 - x_0'"};
+  const label=rule=>`${rule} (${notation[rule]})`;
+  function annotate(value){
+    // Consume an existing annotation too, making repeated UI refreshes safe.
+    return value.replace(/\b(estimate_init|estimate_distance|show_all_init)\b(?: \((?:c̄\/n|min x₀ − x₀′)\))?/g,(_,rule)=>label(rule));
+  }
+  const ns='http://www.w3.org/1998/Math/MathML';
+  function element(name,text,...children){const node=document.createElementNS(ns,name);if(text)node.textContent=text;node.append(...children);return node}
+  function formula(rule){
+    const math=element('math');math.setAttribute('display','inline');math.setAttribute('alttext',latex[rule]);math.setAttribute('aria-label',latex[rule]);
+    if(rule==='show_all_init')math.append(element('mo','min'),element('msub','',element('mi','x'),element('mn','0')),element('mo','−'),element('msubsup','',element('mi','x'),element('mn','0'),element('mo','′')));
+    else{const overline=element('mover','',element('mi','c'),element('mo','¯'));overline.setAttribute('accent','true');math.append(overline,element('mo','/'),element('mi','n'))}
+    return math;
+  }
+  function updateNotation(select){
+    const rule=select.value,container=select.labels?.[0]||select.parentElement;
+    let marker=container.querySelector('[data-threshold-notation]');
+    if(!notation[rule]){if(marker)marker.remove();return}
+    if(marker?.dataset.thresholdNotation===rule)return;
+    if(!marker){
+      marker=document.createElement('span');marker.className='threshold-math-notation';
+      // A wrapper keeps the existing two-row grid controls at two rows.
+      if(select.parentElement===container){let caption=container.querySelector('.threshold-math-caption');if(!caption){caption=document.createElement('span');caption.className='threshold-math-caption';const text=[...container.childNodes].find(node=>node.nodeType===Node.TEXT_NODE&&node.textContent.trim());container.insertBefore(caption,container.firstChild);if(text)caption.append(text)}caption.append(marker)}
+      else container.append(marker);
+    }
+    marker.dataset.thresholdNotation=rule;marker.replaceChildren(document.createTextNode(' · '),formula(rule));marker.title=latex[rule];
+  }
+  function refresh(){
+    for(const id of ['threshold-rule','threshold-choice']){
+      const select=document.getElementById(id);if(!select)continue;
+      for(const option of select.options)if(notation[option.value]&&option.textContent!==label(option.value))option.textContent=label(option.value);
+      updateNotation(select);
+    }
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()){
+      const node=walker.currentNode;if(node.parentElement.closest('script,style,option,math'))continue;
+      const updated=annotate(node.textContent);if(updated!==node.textContent)node.textContent=updated;
+    }
+    const title=annotate(document.title);if(title!==document.title)document.title=title;
+  }
+  function start(){
+    const style=document.createElement('style');style.textContent='.threshold-math-notation{white-space:nowrap}.threshold-math-notation math{font-size:1em;vertical-align:middle}.threshold-math-caption{white-space:nowrap}';document.head.append(style);
+    let pending=false;
+    function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;refresh()})}
+    refresh();new MutationObserver(schedule).observe(document.body,{childList:true,characterData:true,subtree:true});document.addEventListener('change',schedule,true);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+
+</script>
+<!-- OBN_THRESHOLD_LABELS_END -->
+</head>
+<body data-default-threshold-rule="estimate_init">
+<header><h1>moead: Internal OBN · Archive · genome · Symmetric Chamfer · show_all_init · spot-000001 · show_all_init · internal flat OBN</h1><p id="view-subtitle">Two-dimensional optimisation behaviour network</p></header>
+<main class="layout">
+  <section class="scene" aria-label="Two-dimensional optimisation behaviour network with roundels and directed edges">
+    <svg id="graph" viewBox="0 0 1000 760" role="img" aria-label="Flat OBN roundel graph"><defs><marker id="arrow" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#536780"/></marker></defs><rect class="plot-frame" x="90" y="75" width="820" height="580"/><g id="edge-layer"></g><g id="node-layer"></g><text id="x-min" class="axis-value" x="90" y="677" text-anchor="middle"></text><text id="x-max" class="axis-value" x="910" y="677" text-anchor="middle"></text><text id="y-max" class="axis-value" x="83" y="80" text-anchor="end"></text><text id="y-min" class="axis-value" x="83" y="655" text-anchor="end"></text><text id="x-axis" class="axis-label" x="500" y="742" text-anchor="middle"></text><text id="y-axis" class="axis-label" x="20" y="365" text-anchor="middle" transform="rotate(-90 20 365)"></text></svg>
+    <div class="hint" id="view-hint">Hover a roundel or edge for details · fixed 2D layout</div>
+    <div class="tooltip" id="tooltip" role="status"></div>
+  </section>
+  <aside>
+    <div class="sidebar-top"><button type="button" id="comparison-button">Create 2×2 figure</button><button type="button" id="fitness-history-button">Fitness histories</button></div>
+    <button type="button" class="problem-note" id="problem-description-button">This is an official COCO bbob-biobj function and instance, evaluated on COCO&#x27;s decision region with raw bi-objective values and no Alice transformation.</button>
+    <h2 id="sidebar-heading">How to read this view</h2><p class="note" id="interaction-help"></p>
+    <div class="stats"><div><strong id="spot-count"></strong><span id="spot-count-label"></span></div><div><strong id="edge-count"></strong><span id="edge-count-label"></span></div><div><strong id="run-count"></strong><span id="run-count-label"></span></div><div><strong id="threshold-value"></strong><span id="threshold-value-label"></span></div></div>
+    <p><strong id="representation-label"></strong> · <span id="space-explanation"></span></p>
+    <p><strong id="layout-label"></strong> · <span id="layout-explanation"></span></p>
+    <h3 id="network-heading"></h3><p id="weight-explanation"></p><p id="merged-explanation"></p>
+    <label class="control" for="color-mode" id="color-mode-label">Roundel colour</label><select id="color-mode"><option value="fitness" selected>Approximated fitness (hypervolume)</option><option value="first_iteration">Earliest member timestep</option></select>
+    <div class="legend" aria-label="Roundel colour scale from dark blue to bright red"></div><div class="legend-labels"><span id="color-low"></span><span id="color-high"></span></div>
+    <label class="control" for="spot-size"><span id="spot-size-label"></span> <span class="control-value" id="spot-size-value">1.00×</span></label><input id="spot-size" type="range" min="0.25" max="2.5" step="0.05" value="1">
+    <label class="control" for="line-size"><span id="line-size-label"></span> <span class="control-value" id="line-size-value">1.00×</span></label><input id="line-size" type="range" min="0.1" max="3" step="0.05" value="1">
+    <label class="check"><input type="checkbox" id="show-lines" checked><span id="show-lines-label"></span></label>
+    <h3 id="aggregation-heading"></h3><label class="control" for="distance-function" id="method-label"></label><select id="distance-function" disabled><option id="method-value"></option></select>
+    <label class="control" for="threshold-choice" id="threshold-choice-label" hidden>Merging threshold rule</label><select id="threshold-choice" hidden></select>
+    <label class="control" for="threshold-input" id="parameter-label"></label><input id="threshold-input" type="number" disabled><p class="note" id="aggregation-description"></p>
+    <p class="note"><span id="projection-label"></span>: <span id="projection-fit"></span>. <span id="projection-description"></span></p>
+    <button type="button" id="save-plain-png" class="full" hidden>Save plain PNG</button><button type="button" id="metrics-button" class="full"></button><button type="button" id="fitness-scaling-button" class="full"></button><button type="button" id="reset-controls" class="full">Reset display settings</button>
+  </aside>
+</main>
+<dialog id="metrics-dialog"><div class="dialog-head"><h2>Graph metrics</h2><button type="button" id="close-metrics">Close</button></div><p>Metrics of this complete suggested-threshold graph. These are not averages across runs.</p><table class="metrics"><thead><tr><th scope="col">Metric</th><th scope="col">Value</th></tr></thead><tbody id="metric-rows"></tbody></table></dialog>
+<dialog id="fitness-scaling-dialog"><div class="dialog-head"><h2 id="fitness-scaling-title"></h2><button type="button" id="close-fitness-scaling">Close</button></div><p><strong id="fitness-scaling-summary"></strong></p><p id="fitness-scaling-description"></p><p class="note" id="fitness-scaling-artifact"></p><p class="note">Colours span the minimum and maximum fitness scalars among this graph's roundels. The underlying scalar and reference box remain unchanged.</p></dialog>
+<dialog id="comparison-dialog" class="comparison-dialog"><div class="comparison-head"><h2>Four-view comparison</h2><button type="button" id="close-comparison">Close</button></div><iframe id="comparison-frame" title="High-resolution four-view comparison and PNG, SVG or PDF export"></iframe></dialog>
+<dialog id="drilldown-dialog" class="comparison-dialog"><div class="comparison-head"><h2 id="drilldown-title">Internal OBN</h2><button type="button" id="close-drilldown">Close</button></div><iframe id="drilldown-frame" title="Internal OBN of the most merged roundel"></iframe></dialog>
+<dialog id="problem-description-dialog" class="problem-dialog"><div class="dialog-head"><h2>Problem and decision domain</h2><button type="button" id="close-problem-description">Close</button></div><div class="problem-description"><h2>Official COCO bbob-biobj domain</h2>
+<p><code>BBOBBiobjProblem</code> exposes one function and instance from the official <a href="https://coco-platform.org/testsuites/bbob-biobj/" target="_blank" rel="noopener noreferrer">COCO bbob-biobj suite</a>, through the published <a href="https://pypi.org/project/coco-experiment/" target="_blank" rel="noopener noreferrer"><code>coco-experiment</code> / <code>cocoex</code> Python package</a>. The base <code>bbob-biobj</code> suite has 55 two-objective functions; the <code>bbob-biobj-ext</code> suite extends the numbered list through F92. Both are built from pairs of BBOB objectives; the function number is the suite&#x27;s **bi-objective function ID**, not either component&#x27;s single-objective BBOB ID. The specific pair and its instance are chosen by COCO and recorded in the problem metadata. Alice does not copy the benchmark equations or construct the pair itself. See also the <a href="https://numbbo.github.io/bbob-biobj/def.html" target="_blank" rel="noopener noreferrer">suite function definitions</a> and <a href="https://github.com/numbbo/coco-experiment" target="_blank" rel="noopener noreferrer">COCO source</a>.</p>
+<p>The adapter accepts COCO&#x27;s standard suite dimensions 2, 3, 5, 10, 20, and 40, and a positive instance ID. The decision vector is passed unchanged to COCO. Alice reads COCO&#x27;s per-coordinate lower and upper region-of-interest values; for this suite they are uniform and exposed as Alice&#x27;s scalar bounds. In the tested COCO 2.8.2 implementation this region is <code>[-100, 100]^n</code>. COCO notes that a suite&#x27;s reported lower and upper bounds are not always strict feasibility bounds; Alice uses them as its sampling and accepted evaluation box. No per-objective decision transformation is applied in Alice.</p>
+<p>Both objectives are minimized. Alice returns the **raw COCO objective vector**: there is no gap-to-optimum transform, normalization, or fixed hypervolume box. For visualizations that need normalized hypervolume, the study should compute and save a shared reference box across all algorithms and runs for the same function, instance, and dimension. That analysis convention is separate from the benchmark definition. In particular, this class is not interchangeable with Alice&#x27;s transformed, normalized <code>BBOBPairProblem</code>.</p>
+<p><code>suite_name</code>, <code>function_id</code>, <code>instance_id</code>, dimension, COCO problem ID/name, COCO package version, and the selected decision region are serialized for reproducibility. The adapter uses COCO without its observer/logger; Alice&#x27;s run artifacts remain the experiment record. COCO&#x27;s own reference hypervolume data are available only for the first 15 instances in the supported dimensions, and Alice does not import those reference values here.</p></div><p><a href="../../problem_descriptions/bbob_biobj.md" target="_blank">Open the Markdown artifact</a></p></dialog>
+<script>
+"use strict";
+const DATA={"base_plane":{"axis_labels":["MDS dimension 1","MDS dimension 2"],"coordinate_system":"world_space_base_plane","default":"empty_grid","fitness_graph":null,"options":[{"available":true,"label":"Empty grid","value":"empty_grid"},{"available":true,"label":"Aggregated heat","value":"aggregated_heat"},{"available":true,"label":"Aggregated fitness","value":"average_height"},{"available":false,"label":"Fitness graph","value":"fitness_graph"}],"resolution":[100,100]},"distance":"symmetric_chamfer","edges":[{"event_count":1,"run_count":1,"source":"spot-000002","target":"spot-000001"},{"event_count":1,"run_count":1,"source":"spot-000003","target":"spot-000001"},{"event_count":1,"run_count":1,"source":"spot-000004","target":"spot-000001"},{"event_count":1,"run_count":1,"source":"spot-000005","target":"spot-000001"},{"event_count":1,"run_count":1,"source":"spot-000006","target":"spot-000007"},{"event_count":1,"run_count":1,"source":"spot-000007","target":"spot-000001"}],"embedding_distance":"symmetrized_symmetric_chamfer","experiment":"moead","fitness_scale":{"artifact":"analysis/fancy_fitness_scales.json","lower_bounds":[-1697138977.924073,-2.8207983806521625e+36],"normalization_volume":2.317047218570659e+48,"source":"study_artifact","upper_bounds":[35639924471.643814,5.923676599369541e+37]},"flavor":"archive_genome","flavor_label":"Internal OBN \u00b7 Archive \u00b7 genome \u00b7 Symmetric Chamfer \u00b7 show_all_init \u00b7 spot-000001 \u00b7 show_all_init","layout_mode":"set_distance_mds","matcher":{"candidate_limit":6,"candidate_pruning":"none","clustering":"full_matrix_distance_components_v1","coordinate_range":200.0,"distance_matrix":"obn_distances/archive_genome__symmetric_chamfer__99dad80223f862cf.json","ground_distance":"normalized_l1","initial_observation_definition":"run_starts_and_entries_from_outside_parent_spot","population_distance":"symmetric_chamfer","sinkhorn_iterations":200,"sinkhorn_regularization":0.05,"spot_id_prefix":"spot","threshold":0.089,"threshold_rule":"show_all_init","type":"population_distance","weights":"uniform_individual_weights"},"max_hypervolume":2.317047218570659e+48,"mds_explained_positive_eigenvalue_fraction":0.6107495061219581,"merging_rule":"full_matrix","method":"multi_objective_set/archive_genome:archive_genome__symmetric_chamfer__show_all_init:full_matrix:internal:spot-000001:show_all_init","metric_values":{},"nodes":[{"boundary_entries":15,"boundary_exits":0,"first_iteration":0,"hypervolume":2.1111934977834542e+48,"id":"spot-000001","objective":{"count":985,"max":-15321024.536693491,"mean":-2.7478822326308757e+27,"min":-3.667540457698077e+29},"objective_centroid":null,"observation_count":985,"quality":2.1111934977834542e+48,"run_discovery_count":20,"w_leave":0,"w_merged":965,"w_stop":20,"x":-0.3064005672777004,"y":0.5078958128481674,"z":0.9111568727916595,"contains_initial":true},{"boundary_entries":1,"boundary_exits":0,"first_iteration":0,"hypervolume":2.111059200259928e+48,"id":"spot-000002","objective":{"count":1,"max":-1.1448895181423433e+26,"mean":-1.1448895181423433e+26,"min":-1.1448895181423433e+26},"objective_centroid":null,"observation_count":1,"quality":2.111059200259928e+48,"run_discovery_count":1,"w_leave":1,"w_merged":0,"w_stop":0,"x":-1.0987158640221024,"y":-0.5240646510309892,"z":0.9110989121586391,"contains_initial":true},{"boundary_entries":1,"boundary_exits":0,"first_iteration":0,"hypervolume":2.1091022737568274e+48,"id":"spot-000003","objective":{"count":7,"max":-1.1960950733101928e+34,"mean":-1.5494313220074385e+34,"min":-2.152971131958347e+34},"objective_centroid":null,"observation_count":7,"quality":2.1091022737568274e+48,"run_discovery_count":1,"w_leave":1,"w_merged":6,"w_stop":0,"x":-0.3783773270755315,"y":1.1093089432320906,"z":0.9102543344187398,"contains_initial":true},{"boundary_entries":1,"boundary_exits":0,"first_iteration":0,"hypervolume":2.1109035136018082e+48,"id":"spot-000004","objective":{"count":1,"max":-4.539541194276621e+20,"mean":-4.539541194276621e+20,"min":-4.539541194276621e+20},"objective_centroid":null,"observation_count":1,"quality":2.1109035136018082e+48,"run_discovery_count":1,"w_leave":1,"w_merged":0,"w_stop":0,"x":-0.8554070037101043,"y":-0.020127872975051843,"z":0.9110317203220326,"contains_initial":true},{"boundary_entries":1,"boundary_exits":0,"first_iteration":0,"hypervolume":2.108762753365502e+48,"id":"spot-000005","objective":{"count":1,"max":-319886013453347.6,"mean":-319886013453347.6,"min":-319886013453347.6},"objective_centroid":null,"observation_count":1,"quality":2.108762753365502e+48,"run_discovery_count":1,"w_leave":1,"w_merged":0,"w_stop":0,"x":1.7000000000000002,"y":0.3388937097963094,"z":0.9101078029244292,"contains_initial":true},{"boundary_entries":1,"boundary_exits":0,"first_iteration":0,"hypervolume":2.094547909756532e+48,"id":"spot-000006","objective":{"count":1,"max":-9.40214328600655e+17,"mean":-9.40214328600655e+17,"min":-9.40214328600655e+17},"objective_centroid":null,"observation_count":1,"quality":2.094547909756532e+48,"run_discovery_count":1,"w_leave":1,"w_merged":0,"w_stop":0,"x":0.19321587369709253,"y":-0.8309223765672593,"z":0.9039729069693355,"contains_initial":true},{"boundary_entries":0,"boundary_exits":0,"first_iteration":1,"hypervolume":2.10244879502565e+48,"id":"spot-000007","objective":{"count":4,"max":-167579825413837.78,"mean":-247165313582777.75,"min":-293245022607192.5},"objective_centroid":null,"observation_count":4,"quality":2.10244879502565e+48,"run_discovery_count":1,"w_leave":1,"w_merged":3,"w_stop":0,"x":0.7456848883883458,"y":-0.5809835653032692,"z":0.9073828009092579,"contains_initial":false}],"objective_count":2,"obn_artifact":"obn_internal/archive_genome__symmetric_chamfer__show_all_init__internal__show_all_init.json","parent_spot_id":"spot-000001","reference_point":null,"schema":"alice.obn_flat.v1","sidebar":{"aggregation":{"description":"Spots are connected components of all observation pairs at or below this threshold; transitive chains may contain farther-apart members. Threshold rule: show_all_init (largest 0.001 step strictly below the minimum initial-pair distance). This internal threshold is capped at half the parent threshold (raw 0.178; effective 0.089).","heading":"Aggregation","method_label":"Set distance","method_value":"Symmetric Chamfer \u00b7 normalized l1","parameter_label":"Merging threshold D","parameter_value":0.089},"controls":{"base_plane_label":"Base plane","line_size_label":"Line size","metrics_button_label":"Open graph metrics","reset_button_label":"Reset camera","show_edges_label":"Show edges","spot_size_label":"Overall spot size"},"fitness_scaling":{"artifact":"analysis/fancy_fitness_scales.json","button_label":"Fitness scaling","description":"The fitness scalar is hypervolume divided by the volume of a shared reference box saved by the study analysis.","summary":"Study-wide reference box","title":"Where fitness colours come from"},"heading":"How to read this view","height":{"description":"Height is normalized dominated hypervolume, computed from the problem's fixed objective bounds.","label":"Height"},"interaction_help":"Hover roundels or edges for details. This is a fixed two-dimensional graph; it has no camera or base-plane layers.","layout":{"description":"Pairwise distances between representative sets are projected by two-dimensional classical MDS, which can distort some distances. Axis endpoint numbers are projected, rescaled display coordinates.","label":"Layout"},"network":{"color_high_label":"high","color_low_label":"low w_merged","heading":"Spots and transitions","merged_description":"Roundel fill colour shows normalised approximated hypervolume by default, or the earliest member iteration. Directed edges retain run-count width and opacity.","weight_description":"Opaque inner-circle area increases with w_merged (transitions hidden within this spot). The semitransparent outer ring thickens with w_leave (runs leaving here). The black outline thickens with w_stop (runs ending here)."},"objective_count":2,"projection":{"description":"Fraction of positive distance geometry retained by the two-dimensional display projection.","label":"MDS geometry retained","value":0.6107495061219581},"representation":{"description":"Each generation is represented by a set of solution genomes.","label":"Representation"},"statistics":{"edges_label":"directed edges","nodes_label":"spots","parameter_label":"spot threshold","runs_label":"runs"}},"state_space":"genome","statistics":{"edges":6,"matched_observations":1000,"runs":20,"spots":7,"transition_events":6},"status":"complete","threshold":0.089,"threshold_calibration":{"initial_observations":20,"initial_pairs":190,"minimum_initial_distance":0.17819357235806021,"parent_threshold":0.178,"raw_value":0.178,"refinement_cap":0.089,"refinement_cap_rule":"at_most_half_parent_threshold","rule":"largest 0.001 step strictly below the minimum initial-pair distance","strict_refinement_possible":true,"value":0.089},"threshold_rule":"show_all_init","time_color":{"maximum":49,"meaning":"Minimum saved iteration among observations assigned to this node","minimum":0,"source":"graph_artifact"},"visualizer":"flat","threshold_choices":[{"rule":"estimate_init","html":"archive_genome__symmetric_chamfer__show_all_init__internal__estimate_init.html"},{"rule":"show_all_init","html":"archive_genome__symmetric_chamfer__show_all_init__internal__show_all_init.html"}]},COMPARISON_FILE=null,COMPARISON_DISTANCE=null,sidebar=DATA.sidebar,nodes=DATA.nodes||[],edges=DATA.edges||[],isSTN=DATA.flavor==="stn_moo"||DATA.flavor==="stn_so";
+const SVG="http://www.w3.org/2000/svg",svg=document.getElementById("graph"),nodeLayer=document.getElementById("node-layer"),edgeLayer=document.getElementById("edge-layer"),tooltip=document.getElementById("tooltip"),scene=svg.parentElement;
+const $=id=>document.getElementById(id),maxMerged=Math.max(1,...nodes.map(node=>node.w_merged||0)),maxLeave=Math.max(1,...nodes.map(node=>node.w_leave||0)),maxStop=Math.max(1,...nodes.map(node=>node.w_stop||0)),maxVisits=Math.max(1,...nodes.map(node=>node.observation_count||0)),maxTerminalRuns=Math.max(1,...nodes.map(node=>node.terminal_run_count||0)),maxEdge=Math.max(1,...edges.map(edge=>edge.run_count||0));
+function fitness(node){const value=Number(node.quality);if(node.quality==null||!Number.isFinite(value))throw new Error("Invalid node fitness: repair the analysis artifacts");const volume=Number(DATA.fitness_scale?.normalization_volume);return value/(volume>0?volume:1)}
+const fitnessValues=nodes.map(fitness).filter(Number.isFinite),fitMin=Math.min(...fitnessValues),fitMax=Math.max(...fitnessValues),timeMin=Number(DATA.time_color.minimum),timeMax=Number(DATA.time_color.maximum);
+const query=new URLSearchParams(location.search),savedScale=Number(query.get("spotScale")),savedLine=Number(query.get("lineScale"));
+const state={spotScale:Number.isFinite(savedScale)&&savedScale>=.25&&savedScale<=2.5?savedScale:1,lineScale:Number.isFinite(savedLine)&&savedLine>=.1&&savedLine<=3?savedLine:1,showLines:query.get("showLines")!=="0",colorMode:query.get("colorMode")==="first_iteration"||!query.has("colorMode")&&location.hash==="#time"?"first_iteration":"fitness"};
+$("color-mode").value=state.colorMode;$("spot-size").value=state.spotScale;$("line-size").value=state.lineScale;$("show-lines").checked=state.showLines;text("spot-size-value",`${state.spotScale.toFixed(2)}×`);text("line-size-value",`${state.lineScale.toFixed(2)}×`);
+const thresholdChoices=DATA.threshold_choices||[],thresholdChoice=$("threshold-choice"),thresholdLabel=$("threshold-choice-label");
+if(thresholdChoices.length>1){thresholdChoice.hidden=false;thresholdLabel.hidden=false;for(const choice of thresholdChoices){const option=document.createElement("option");option.value=choice.rule;option.textContent=choice.rule;thresholdChoice.append(option)}thresholdChoice.value=DATA.threshold_rule;thresholdChoice.addEventListener("change",()=>{const choice=thresholdChoices.find(item=>item.rule===thresholdChoice.value);if(!choice)return;const url=new URL(choice.html,location.href);url.searchParams.set("spotScale",String(state.spotScale));url.searchParams.set("lineScale",String(state.lineScale));url.searchParams.set("showLines",state.showLines?"1":"0");url.searchParams.set("colorMode",state.colorMode);location.href=url.href})}
+function roundelText(value){return String(value).replace(/\bspots?\b/gi,word=>{const label=word.toLowerCase()==='spots'?'roundels':'roundel';return word===word.toUpperCase()?label.toUpperCase():word[0]===word[0].toUpperCase()?label[0].toUpperCase()+label.slice(1):label})}
+function text(id,value){$(id).textContent=roundelText(value)}function setText(id,value){$(id).textContent=roundelText(value||"")}
+document.title=roundelText(document.title);document.querySelector('header h1').textContent=roundelText(document.querySelector('header h1').textContent);
+text("view-subtitle",`${DATA.flavor_label||DATA.flavor} · ${DATA.flavor==="stn_moo"?"Weighted Tchebycheff":DATA.flavor==="stn_so"?"Best individual":DATA.distance}`);text("spot-count",nodes.length);text("edge-count",edges.length);text("run-count",DATA.statistics.runs);text("threshold-value",Number(sidebar.aggregation.parameter_value).toFixed(3));
+if(DATA.objective_count===1)document.querySelector('#color-mode option[value="fitness"]').textContent="Normalised single-objective improvement";
+if(isSTN){text("view-hint","Hover an STN location or edge for details · fixed 2D layout");text("color-mode-label","Circle colour");svg.setAttribute("aria-label","Flat STN location graph");scene.setAttribute("aria-label","Two-dimensional STN graph with visited locations and directed edges")}else if(DATA.drilldown){text("view-hint",`Click ${DATA.drilldown.spot_id} for its internal OBN · hover for details`)}
+text("threshold-input","");$("threshold-input").value=Number(sidebar.aggregation.parameter_value).toFixed(3);text("projection-fit",`${(100*sidebar.projection.value).toFixed(1)}%`);
+for(const [id,value] of Object.entries({"sidebar-heading":sidebar.heading,"interaction-help":sidebar.interaction_help,"spot-count-label":sidebar.statistics.nodes_label,"edge-count-label":sidebar.statistics.edges_label,"run-count-label":sidebar.statistics.runs_label,"threshold-value-label":sidebar.statistics.parameter_label,"representation-label":sidebar.representation.label,"space-explanation":sidebar.representation.description,"layout-label":sidebar.layout.label,"layout-explanation":sidebar.layout.description,"network-heading":sidebar.network.heading,"weight-explanation":sidebar.network.weight_description,"merged-explanation":sidebar.network.merged_description,"spot-size-label":sidebar.controls.spot_size_label,"line-size-label":sidebar.controls.line_size_label,"show-lines-label":sidebar.controls.show_edges_label,"aggregation-heading":sidebar.aggregation.heading,"method-label":sidebar.aggregation.method_label,"method-value":sidebar.aggregation.method_value,"parameter-label":sidebar.aggregation.parameter_label,"aggregation-description":sidebar.aggregation.description,"projection-label":sidebar.projection.label,"projection-description":sidebar.projection.description,"metrics-button":sidebar.controls.metrics_button_label,"fitness-scaling-button":sidebar.fitness_scaling.button_label,"fitness-scaling-title":sidebar.fitness_scaling.title,"fitness-scaling-summary":sidebar.fitness_scaling.summary,"fitness-scaling-description":sidebar.fitness_scaling.description}))setText(id,value);
+text("fitness-scaling-artifact",sidebar.fitness_scaling.artifact?`Artifact: ${sidebar.fitness_scaling.artifact}`:"");
+const labels=DATA.base_plane?.axis_labels||["Dimension 1","Dimension 2"];text("x-axis",labels[0]||"Dimension 1");text("y-axis",labels[1]||"Dimension 2");
+const xs=nodes.map(node=>Number(node.x)),ys=nodes.map(node=>Number(node.y)),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),spanX=Math.max(maxX-minX,.1),spanY=Math.max(maxY-minY,.1),scale=Math.min(760/spanX,510/spanY),centerX=(minX+maxX)/2,centerY=(minY+maxY)/2;
+function axisNumber(value){if(!Number.isFinite(value))return"n/a";const magnitude=Math.abs(value);return magnitude>=1e6||magnitude>0&&magnitude<1e-4?value.toExponential(5):Number(value.toPrecision(6)).toString()}
+function axisEndpoints(axis,lower,upper,objectiveIndex){if(DATA.layout_mode!=="objective_space_2d")return[lower,upper];const pairs=nodes.map(node=>[Number(node[axis]),Number(node.objective_centroid?.[objectiveIndex])]).filter(pair=>pair.every(Number.isFinite)).sort((a,b)=>a[0]-b[0]);if(!pairs.length)return[lower,upper];const first=pairs[0],last=pairs[pairs.length-1];if(last[0]-first[0]<1e-12)return[first[1],first[1]];const slope=(last[1]-first[1])/(last[0]-first[0]);return[first[1]+(lower-first[0])*slope,first[1]+(upper-first[0])*slope]}
+const xEnds=axisEndpoints("x",centerX-410/scale,centerX+410/scale,0),yEnds=axisEndpoints("y",centerY-290/scale,centerY+290/scale,1);
+text("x-min",axisNumber(xEnds[0]));text("x-max",axisNumber(xEnds[1]));text("y-min",axisNumber(yEnds[0]));text("y-max",axisNumber(yEnds[1]));
+function point(node){return{x:500+(Number(node.x)-centerX)*scale,y:365-(Number(node.y)-centerY)*scale}}
+const byId=new Map(nodes.map(node=>[node.id,{node,p:point(node)}]));
+function svgElement(name,attrs={}){const item=document.createElementNS(SVG,name);for(const [key,value] of Object.entries(attrs))item.setAttribute(key,key==='aria-label'||key==='title'?roundelText(value):String(value));return item}
+function color(t){t=Math.max(0,Math.min(1,t));const stops=[[16,42,107],[123,61,131],[255,59,48]],p=t*2,index=Math.min(1,Math.floor(p)),f=p-index;return `rgb(${stops[index].map((part,k)=>Math.round(part*(1-f)+stops[index+1][k]*f)).join(",")})`}
+function normalized(value,low,high){return high>low?(value-low)/(high-low):.5}
+function roundelColor(node){return state.colorMode==="first_iteration"?color(normalized(Number(node.first_iteration),timeMin,timeMax)):color(normalized(fitness(node),fitMin,fitMax))}
+function radii(node){if(isSTN){const visits=Number(node.observation_count)||0,terminal=Number(node.terminal_run_count)||0,inner=Math.sqrt(16+320*visits/maxVisits)*state.spotScale;return{inner,outer:inner,border:terminal>0?(1.2+4*Math.sqrt((terminal-1)/Math.max(1,maxTerminalRuns-1)))*state.spotScale:0}}const inner=(3+14*Math.sqrt((node.w_merged||0)/maxMerged))*state.spotScale,ring=(node.w_leave||0)>0?(2+12*Math.sqrt(node.w_leave/maxLeave))*state.spotScale:0;return{inner,outer:inner+ring,border:(.8+5*Math.sqrt((node.w_stop||0)/maxStop))*state.spotScale}}
+function tip(message,event){tooltip.textContent=roundelText(message);tooltip.style.display="block";const rect=scene.getBoundingClientRect();tooltip.style.left=`${Math.max(8,Math.min(event.clientX-rect.left+13,rect.width-310))}px`;tooltip.style.top=`${Math.max(8,event.clientY-rect.top-44)}px`}
+function bindTooltip(item,message){item.addEventListener("pointermove",event=>tip(message,event));item.addEventListener("pointerleave",()=>tooltip.style.display="none")}
+function updateLegend(){if(state.colorMode==="first_iteration"){text("color-low",`earliest · generation ${timeMin}`);text("color-high",`latest · generation ${timeMax}`)}else{const label=DATA.objective_count===1?"normalised improvement":Number(DATA.fitness_scale?.normalization_volume)>0?"normalised hypervolume":"relative fitness";text("color-low",`${label} ${fitMin.toPrecision(3)}`);text("color-high",fitMax.toPrecision(3))}}
+function edgePath(a,b){const A=a.p,B=b.p,dx=B.x-A.x,dy=B.y-A.y,length=Math.hypot(dx,dy),start=radii(a.node).outer+4,end=radii(b.node).outer+6;if(a.node.id===b.node.id){const radius=Math.max(12,radii(a.node).outer);return `M ${A.x+radius*.65} ${A.y-radius*.65} C ${A.x+radius*2.2} ${A.y-radius*2.2}, ${A.x-radius*2.2} ${A.y-radius*2.2}, ${A.x-radius*.65} ${A.y-radius*.65}`}if(length<start+end+4){const unitX=length>0?dx/length:1,unitY=length>0?dy/length:0,bend=Math.max(15,start+end);return `M ${A.x} ${A.y} Q ${(A.x+B.x)/2-unitY*bend} ${(A.y+B.y)/2+unitX*bend} ${B.x} ${B.y}`}const ux=dx/length,uy=dy/length;return `M ${A.x+ux*start} ${A.y+uy*start} L ${B.x-ux*end} ${B.y-uy*end}`}
+function initialStarPoints(p,size){return Array.from({length:10},(_,i)=>{const angle=-Math.PI/2+i*Math.PI/5,r=i%2?size*.4:size;return `${p.x+r*Math.cos(angle)},${p.y+r*Math.sin(angle)}`}).join(" ")}
+function draw(){updateLegend();edgeLayer.replaceChildren();nodeLayer.replaceChildren();if(state.showLines)for(const edge of edges){const a=byId.get(edge.source),b=byId.get(edge.target);if(!a||!b)continue;const weight=(edge.run_count||0)/maxEdge,path=svgElement("path",{d:edgePath(a,b),class:"edge",stroke:"#536780","stroke-width":state.lineScale*(.7+2.8*weight),opacity:.22+.6*weight,"marker-end":"url(#arrow)"});bindTooltip(path,`${edge.source} → ${edge.target} · ${edge.run_count||0} runs · ${edge.event_count||0} transitions`);edgeLayer.append(path)}
+  const ordered=[...nodes].sort((a,b)=>radii(b).outer-radii(a).outer);for(const node of ordered){const p=byId.get(node.id).p,r=radii(node),fill=roundelColor(node),group=svgElement("g",{class:"roundel",role:"img","aria-label":isSTN?`${node.id}, ${node.observation_count||0} selected visits, ${node.terminal_run_count||0} terminal runs, earliest generation ${node.first_iteration}`:`${node.id}, w merged ${node.w_merged||0}, w leave ${node.w_leave||0}, w stop ${node.w_stop||0}, earliest generation ${node.first_iteration}`});if(!isSTN)group.append(svgElement("circle",{cx:p.x,cy:p.y,r:r.outer,fill,opacity:.28}));group.append(svgElement("circle",{cx:p.x,cy:p.y,r:r.inner,fill}));if(r.border>0)group.append(svgElement("circle",{cx:p.x,cy:p.y,r:r.outer,fill:"none",stroke:"#111","stroke-width":r.border}));const quality=Number(node.quality),measure=DATA.objective_count===1?"normalised improvement":"normalised hypervolume",terminal=DATA.flavor==="stn_so"?"terminal trajectories":"terminal weight-vector trajectories",qualityText=`${node.id} · quality ${Number.isFinite(quality)?quality.toPrecision(5):"n/a"} · ${measure} ${fitness(node).toPrecision(4)} · earliest generation ${node.first_iteration}`;bindTooltip(group,isSTN?`${qualityText} · ${node.observation_count||0} selected visits · ${node.terminal_run_count||0} terminal runs · ${node.w_stop||0} ${terminal}`:`${qualityText} · w_merged ${node.w_merged||0} · w_leave ${node.w_leave||0} · w_stop ${node.w_stop||0} · ${node.observation_count||0} observations${DATA.drilldown?.spot_id===node.id?" · click for internal OBN":""}`);if(DATA.drilldown?.spot_id===node.id){group.style.cursor="pointer";group.setAttribute("tabindex","0");const openDrilldown=()=>{const selected=DATA.drilldown.views.find(item=>item.rule===(document.body.dataset.defaultThresholdRule||"show_all_init"))||DATA.drilldown.views[0];if(!selected)return;text("drilldown-title",`Internal OBN of ${node.id}`);$("drilldown-frame").src=selected.html;$("drilldown-dialog").showModal()};group.addEventListener("click",openDrilldown);group.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openDrilldown()}})}nodeLayer.append(group)}
+  // Keep the drilldown core clickable when smaller roundels overlap it.
+  const drilldownGroup=nodeLayer.querySelector('g[tabindex="0"]'),drilldownNode=byId.get(DATA.drilldown?.spot_id);
+  if(drilldownGroup&&drilldownNode){const p=drilldownNode.p,hit=svgElement("circle",{class:"drilldown-target",cx:p.x,cy:p.y,r:radii(drilldownNode.node).inner,fill:"#fff","fill-opacity":0,"pointer-events":"all"});hit.style.cursor="pointer";bindTooltip(hit,`${drilldownGroup.getAttribute("aria-label")} · click for internal OBN`);hit.addEventListener("click",()=>drilldownGroup.dispatchEvent(new MouseEvent("click")));nodeLayer.append(hit)}
+  for(const node of nodes)if(node.contains_initial??(Number(node.first_iteration)===timeMin))nodeLayer.append(svgElement("polygon",{points:initialStarPoints(byId.get(node.id).p,10),fill:"#fff200","pointer-events":"none"}))
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;draw()})}
+$("spot-size").addEventListener("input",event=>{state.spotScale=Number(event.target.value);text("spot-size-value",`${state.spotScale.toFixed(2)}×`);schedule()});$("line-size").addEventListener("input",event=>{state.lineScale=Number(event.target.value);text("line-size-value",`${state.lineScale.toFixed(2)}×`);schedule()});$("show-lines").addEventListener("change",event=>{state.showLines=event.target.checked;schedule()});$("color-mode").addEventListener("change",event=>{state.colorMode=event.target.value;schedule()});$("reset-controls").addEventListener("click",()=>{state.spotScale=1;state.lineScale=1;state.showLines=true;state.colorMode="fitness";$("spot-size").value="1";$("line-size").value="1";$("show-lines").checked=true;$("color-mode").value="fitness";text("spot-size-value","1.00×");text("line-size-value","1.00×");schedule()});
+const rows=$("metric-rows");Object.entries(DATA.metric_values||{}).sort(([a],[b])=>a.localeCompare(b)).forEach(([name,value])=>{const tr=document.createElement("tr"),label=document.createElement("td"),number=document.createElement("td");label.textContent=name;number.textContent=value===null||!Number.isFinite(Number(value))?"n/a":Number(value).toPrecision(6);tr.append(label,number);rows.append(tr)});
+$("metrics-button").hidden=rows.childElementCount===0;
+$("metrics-button").addEventListener("click",()=>$("metrics-dialog").showModal());$("close-metrics").addEventListener("click",()=>$("metrics-dialog").close());$("fitness-scaling-button").addEventListener("click",()=>$("fitness-scaling-dialog").showModal());$("close-fitness-scaling").addEventListener("click",()=>$("fitness-scaling-dialog").close());
+const savePlain=$("save-plain-png"),canExportPlain=isSTN||DATA.flavor==="population_genome";
+savePlain.hidden=!canExportPlain;
+savePlain.textContent=isSTN?"Save plain STN PNG":"Save plain OBN PNG";
+function plainFigureSvg(){
+  // Clone the already-rendered SVG so the figure uses the current sizes,
+  // edge visibility, color choice, and axis values without a page headline.
+  draw();
+  const figure=svg.cloneNode(true),exportWidth=1180,exportHeight=760;
+  figure.setAttribute("xmlns",SVG);figure.setAttribute("viewBox",`0 0 ${exportWidth} ${exportHeight}`);
+  figure.setAttribute("width",String(exportWidth));figure.setAttribute("height",String(exportHeight));
+  const styles=svgElement("style");styles.textContent=".edge{fill:none;stroke:#536780}.plot-frame{fill:none;stroke:#91a3b8;stroke-width:1.2}.axis-label{fill:#52667f;font:600 13px system-ui}.axis-value{fill:#52667f;font:12px ui-monospace,monospace}";
+  figure.insertBefore(styles,figure.firstChild);
+  const background=svgElement("rect",{x:0,y:0,width:exportWidth,height:exportHeight,fill:"#fff"});
+  figure.insertBefore(background,figure.querySelector(".plot-frame"));
+  const defs=figure.querySelector("defs"),gradient=svgElement("linearGradient",{id:"export-color-scale",x1:"0%",y1:"100%",x2:"0%",y2:"0%"});
+  for(const [offset,shade] of [["0%",color(0)],["50%",color(.5)],["100%",color(1)]])gradient.append(svgElement("stop",{offset,"stop-color":shade}));
+  defs.append(gradient);
+  figure.append(svgElement("rect",{x:970,y:75,width:30,height:580,fill:"url(#export-color-scale)",stroke:"#52667f","stroke-width":1}));
+  const isTime=state.colorMode==="first_iteration",low=isTime?timeMin:fitMin,high=isTime?timeMax:fitMax;
+  const label=isTime?"Earliest generation":DATA.objective_count===1?"Normalised improvement":Number(DATA.fitness_scale?.normalization_volume)>0?"normalised hypervolume":"Relative fitness";
+  function annotation(value,x,y,attributes={}){const item=svgElement("text",{x,y,fill:"#52667f","font-family":"system-ui","font-size":16,...attributes});item.textContent=value;figure.append(item)}
+  annotation(axisNumber(high),1010,81);annotation(axisNumber(low),1010,655);
+  annotation(label,1135,365,{"font-size":19,"font-weight":600,"text-anchor":"middle",transform:"rotate(-90 1135 365)"});
+  return figure;
+}
+if(canExportPlain)savePlain.addEventListener("click",()=>{
+  savePlain.disabled=true;
+  const figure=plainFigureSvg(),exportWidth=Number(figure.getAttribute("width")),exportHeight=Number(figure.getAttribute("height"));
+  const source=new Blob([new XMLSerializer().serializeToString(figure)],{type:"image/svg+xml;charset=utf-8"});
+  const sourceURL=URL.createObjectURL(source),image=new Image();
+  image.onload=()=>{URL.revokeObjectURL(sourceURL);const canvas=document.createElement("canvas");canvas.width=exportWidth*3;canvas.height=exportHeight*3;const context=canvas.getContext("2d");context.fillStyle="#fff";context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(image,0,0,canvas.width,canvas.height);canvas.toBlob(blob=>{savePlain.disabled=false;if(!blob){alert("PNG export failed.");return}const url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=`${String(DATA.experiment||"experiment").replace(/[^a-z0-9_-]+/gi,"_")}__${DATA.flavor}__${DATA.threshold_rule||"default"}__plain_flat.png`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)},"image/png")};
+  image.onerror=()=>{URL.revokeObjectURL(sourceURL);savePlain.disabled=false;alert("PNG export failed.")};image.src=sourceURL;
+});
+const comparisonButton=$("comparison-button"),comparisonDialog=$("comparison-dialog"),comparisonFrame=$("comparison-frame"),comparisonFontKey="alice.obn_flat.comparison_font_scale",fontChoices=[1,1.25,1.5,1.75,2,2.25,2.5,2.75,3];
+let comparisonFontScale=1;try{const saved=Number(sessionStorage.getItem(comparisonFontKey));if(fontChoices.includes(saved))comparisonFontScale=saved}catch{}
+window.addEventListener("message",event=>{
+  if(event.source===window.parent&&event.data?.type==="alice.obn_flat.restore_font_scale"){
+    const value=Number(event.data.value);if(fontChoices.includes(value))comparisonFontScale=value;
+  }
+  if(event.source!==comparisonFrame.contentWindow||event.data?.type!=="alice.obn_flat.comparison_font_scale")return;
+  const value=Number(event.data.value);if(!fontChoices.includes(value))return;
+  comparisonFontScale=value;try{sessionStorage.setItem(comparisonFontKey,String(value))}catch{}
+  if(window.parent!==window)window.parent.postMessage({type:"alice.obn_flat.comparison_font_scale",value},"*");
+});
+if(!COMPARISON_FILE){comparisonButton.disabled=true;comparisonButton.title="No distance is available for all four OBN flavours."}else comparisonButton.addEventListener("click",()=>{const notice=isSTN?`The STN has no four-flavour counterpart; this comparison uses ${COMPARISON_DISTANCE}.`:DATA.distance!==COMPARISON_DISTANCE?`This distance is not available for all four flavours; the comparison uses ${COMPARISON_DISTANCE}.`:"";const settings={spotScale:state.spotScale,lineScale:state.lineScale,showLines:state.showLines,colorMode:state.colorMode,fontScale:comparisonFontScale,notice};comparisonFrame.src=`${COMPARISON_FILE}#${encodeURIComponent(JSON.stringify(settings))}`;comparisonDialog.showModal()});
+$("close-comparison").addEventListener("click",()=>comparisonDialog.close());comparisonDialog.addEventListener("close",()=>{comparisonFrame.src="about:blank"});
+$("close-drilldown").addEventListener("click",()=>{$("drilldown-dialog").close();$("drilldown-frame").src="about:blank"});
+const problemButton=$("problem-description-button"),problemDialog=$("problem-description-dialog");if(problemButton&&problemDialog){problemButton.addEventListener("click",()=>problemDialog.showModal());$("close-problem-description").addEventListener("click",()=>problemDialog.close());problemDialog.addEventListener("click",event=>{if(event.target===problemDialog)problemDialog.close()})}
+draw();
+</script>
+<!-- OBN_FITNESS_POPUP_START -->
+<style>.sidebar-top{gap:8px;flex-wrap:wrap}#fitness-history-dialog{width:min(1300px,96vw);height:min(1050px,94vh);max-width:none;max-height:none;padding:0;overflow:hidden}#fitness-history-dialog iframe{border:0;width:100%;height:calc(100% - 54px)}#fitness-history-dialog .dialog-head{height:54px;align-items:center;padding:9px 15px;border-bottom:1px solid var(--line)}#fitness-history-dialog h2{margin:0;font-size:17px}</style>
+<dialog id="fitness-history-dialog" aria-labelledby="fitness-history-title"><div class="dialog-head"><h2 id="fitness-history-title">Fitness histories</h2><button type="button" id="close-fitness-history">Close</button></div><iframe id="fitness-history-frame" title="Run fitness curves and averages"></iframe></dialog>
+<script>(()=>{const dialog=document.getElementById("fitness-history-dialog"),frame=document.getElementById("fitness-history-frame");document.getElementById("fitness-history-button").addEventListener("click",()=>{const mode=DATA.flavor.startsWith("archive_")?"observed_archive":"population";frame.src="../../obn_fitness.html"+"#"+encodeURIComponent(JSON.stringify({mode,algorithm:DATA.experiment}));dialog.showModal()});document.getElementById("close-fitness-history").addEventListener("click",()=>dialog.close());dialog.addEventListener("close",()=>{frame.src="about:blank"})})();</script>
+<!-- OBN_FITNESS_POPUP_END -->
+
+<!-- OBN_PROJECTION_SUMMARY_START -->
+<style>
+.scene{display:grid;grid-template-rows:minmax(0,1fr) auto}.scene svg{min-height:0}.view-footer{display:flex;gap:10px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 18px;border-top:1px solid #d5dfeb;background:#f5f8fc}.view-footer .hint{position:static;margin:0;padding:0;background:none;font-size:12px}.view-footer #projection-summary{font:600 13px/1.4 system-ui;color:#153a66;background:#e8f2fc;border-color:#90b1d1;text-align:left;pointer-events:auto}#projection-details{width:min(700px,calc(100vw - 28px))}#projection-details h3{font-size:14px;margin:20px 0 7px}#projection-details p{line-height:1.6}#projection-details code{white-space:normal;overflow-wrap:anywhere}#projection-details [hidden]{display:none}
+</style>
+<dialog id="projection-details" aria-labelledby="projection-details-title"><div class="dialog-head"><h2 id="projection-details-title">Projection quality</h2><button type="button" id="close-projection-details">Close</button></div><p><strong id="projection-statistic"></strong></p><p id="projection-meaning"></p><section id="mds-projection-explanation"><h3>What the MDS percentage measures</h3><p>The displayed percentage is the sum of the two largest positive eigenvalues divided by the sum of all positive eigenvalues of the centred squared-distance matrix. It describes retained positive geometry, not the percentage of pairwise distances preserved. Negative eigenvalues are omitted from this percentage.</p><h3>Additional ways to measure distortion</h3><p><strong>Distance reconstruction error</strong> compares original distances d with plotted distances δ after fitting one common scale a: <code>E = sqrt(Σ(d − aδ)² / Σd²)</code>, summed over unordered pairs. Zero means exact reproduction up to scale; smaller is better.</p><p><strong>Neighbourhood preservation</strong> measures whether nearby representatives remain nearby in the plot. <strong>Negative eigenvalue fraction</strong> measures how far the input distances depart from Euclidean geometry. These additional diagnostics have not been computed for this view.</p></section><p class="note">Projection quality describes the displayed roundel representatives. Information lost when observations are merged into roundels is a separate issue. Distances, axes and graph memberships have not been changed by this display.</p></dialog>
+<script>(()=>{
+"use strict";
+const hint=document.getElementById('view-hint'),dialog=document.getElementById('projection-details');
+if(!hint||!dialog)return;
+const footer=document.createElement('div'),button=document.createElement('button');footer.className='view-footer';button.type='button';button.id='projection-summary';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','projection-details');button.title='Projection quality and interpretation';
+const value=Number(DATA.sidebar?.projection?.value),percentage=Number.isFinite(value)?`${(100*value).toFixed(1)}%`:'unavailable';let label,meaning;
+if(DATA.layout_mode==='objective_space_2d'){
+ label='Direct objective coordinates · no MDS';meaning='These panels plot the two objective centroids of each representative set directly. No MDS projection is applied. Showing a centroid does not preserve the shape or spread of the underlying population.';
+ document.getElementById('mds-projection-explanation').hidden=true;
+}else if(DATA.layout_mode==='decision_space_pca'){
+ label=DATA.nodes.length<2?'PCA · one location':`PCA variance retained: ${percentage}`;meaning=DATA.nodes.length<2?'There is only one representative location, so a retained-variance percentage is not informative.':'This is the fraction of variance in the representative decision vectors retained by the two PCA axes. It is a PCA variance measure, rather than MDS distance accuracy.';
+ document.getElementById('mds-projection-explanation').hidden=true;
+}else{
+ label=DATA.nodes.length<2?'MDS · one roundel':`MDS positive geometry retained: ${percentage}`;meaning=DATA.nodes.length<2?'There is only one representative roundel, so there are no pairwise distances with which to assess projection loss.':'Two-dimensional classical MDS approximates distances between the representative sets. The score below describes its eigenvalue decomposition; it does not directly measure distance reconstruction error.';
+}
+button.textContent=label+' · Details';document.getElementById('projection-statistic').textContent=label;document.getElementById('projection-meaning').textContent=meaning;
+hint.before(footer);footer.append(hint,button);button.addEventListener('click',()=>dialog.showModal());document.getElementById('close-projection-details').addEventListener('click',()=>dialog.close());
+})();</script>
+<!-- OBN_PROJECTION_SUMMARY_END -->
+<!-- OBN_BASIC_METRICS_START -->
+<script>(()=>{const metrics={"schema":"alice.obn_basic_metrics.v1","n_components":1,"average_path_length":1.9047619047619047,"maximum_path_length":3,"mean_betweenness_centrality":0.18095238095238095,"reachable_pairs":21,"nodes":7,"external_edges":6,"definitions":{"components":"weakly connected; isolated roundels included","paths":"unweighted undirected shortest paths over reachable distinct roundel pairs","centrality":"mean normalised undirected betweenness; endpoints excluded; all potential other-node pairs used for normalisation; range 0 to 1"}},stats=document.querySelector('aside .stats');if(!stats)return;
+const entries=[['n_components','Weak components','Weakly connected components of the complete graph; isolated roundels included.'],['average_path_length','Average path length','Mean unweighted undirected shortest-path length over reachable distinct roundel pairs. Edge directions are ignored; unreachable pairs and self-pairs are excluded. Unit: edges.'],['maximum_path_length','Maximum path length','Largest finite unweighted undirected shortest-path length over reachable distinct roundels. Unit: edges.'],['mean_betweenness_centrality','Mean betweenness','Mean normalised undirected node betweenness centrality, endpoints excluded. Scores use all potential other-roundel pairs; unreachable pairs contribute zero. Range: 0 to 1.']];
+for(const [key,label,description] of entries){const cell=document.createElement('div'),value=document.createElement('strong'),caption=document.createElement('span');cell.dataset.metric=key;cell.title=description;value.textContent=metrics[key]===null?'—':Number(metrics[key]).toLocaleString(undefined,Number.isInteger(metrics[key])?{}:{maximumSignificantDigits:5});caption.textContent=label;cell.append(value,caption);stats.append(cell)}
+const note=document.createElement('p');note.className='note';note.id='basic-metric-definitions';note.textContent='Paths: reachable undirected pairs, in edges. Centrality: mean normalised betweenness. Hover a metric for its definition. Metrics use the complete graph, including when edges are hidden.';stats.after(note);
+})();</script>
+<!-- OBN_BASIC_METRICS_END -->
+
+<!-- OBN_FOCUS_EXPORT_START -->
+<script>
+// The parent popup controls send commands to its current internal-view iframe.
+// The iframe owns the graph, settings, and export; no iframe DOM access is used.
+(()=>{
+  'use strict';
+  const config={"internal": true, "assetBase": "../../obn_export_assets/"},formats=['png','svg','pdf'];
+  const style=document.createElement('style');
+  style.textContent='.focus-export-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}.focus-export-status{font:12px system-ui;color:#52667f}.focus-export-status:empty{display:none}.sidebar-top:has(.focus-export-actions){flex-wrap:wrap;gap:8px}';
+  document.head.append(style);
+  function controls(container,before,handler){
+    const group=document.createElement('div');group.className='focus-export-actions';
+    const status=document.createElement('span');status.className='focus-export-status';status.setAttribute('role','status');group.append(status);
+    const buttons=formats.map(format=>{const button=document.createElement('button');button.type='button';button.textContent=`Save ${format.toUpperCase()}`;button.dataset.focusExport=format;button.title='Download only the internal graph, axes and colour scale with the current display settings';button.disabled=true;button.addEventListener('click',()=>handler(format));group.append(button);return button});
+    container.insertBefore(group,before);
+    return {set(ready,busy=false,error=''){for(const button of buttons)button.disabled=!ready||busy;status.textContent=error||(busy?'Preparing download…':'')}};
+  }
+  const frame=document.getElementById('drilldown-frame'),dialog=document.getElementById('drilldown-dialog');
+  if(frame&&dialog){
+    const ui=controls(dialog.querySelector('.comparison-head'),document.getElementById('close-drilldown'),format=>{ui.set(true,true);frame.contentWindow.postMessage({type:'alice.obn_flat.focus_export',format},'*')});
+    frame.addEventListener('load',()=>{ui.set(false);if(frame.getAttribute('src')&&frame.getAttribute('src')!=='about:blank')frame.contentWindow.postMessage({type:'alice.obn_flat.focus_export_query'},'*')});
+    dialog.addEventListener('close',()=>ui.set(false));
+    window.addEventListener('message',event=>{if(event.source!==frame.contentWindow||event.data?.type!=='alice.obn_flat.focus_export_state')return;ui.set(!!event.data.ready,!!event.data.busy,String(event.data.error||''))});
+  }
+  if(!config.internal)return;
+  // In the popup the parent header has the buttons. Also support opening an
+  // internal HTML file directly, without the surrounding explorer.
+  document.getElementById('comparison-button').hidden=true;
+  document.getElementById('save-plain-png').hidden=true;
+  let localUi=null,busy=false,pdfLibraries=null;
+  if(window.parent===window)localUi=controls(document.querySelector('.sidebar-top'),null,exportFocus);
+  function notify(error=''){
+    if(localUi)localUi.set(true,busy,error);
+    if(window.parent!==window)window.parent.postMessage({type:'alice.obn_flat.focus_export_state',ready:true,busy,error},'*');
+  }
+  function loadScript(filename){return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL(config.assetBase+filename,location.href).href;script.onload=resolve;script.onerror=()=>{script.remove();reject(Error('Could not load the bundled PDF libraries. Keep the viewer and its obn_export_assets folder together.'))};document.head.append(script)})}
+  async function ensurePdfLibraries(){
+    if(!pdfLibraries)pdfLibraries=(async()=>{if(!window.jspdf?.jsPDF)await loadScript('jspdf-4.2.1.umd.min.js');if(!window.jspdf.jsPDF.API.svg)await loadScript('svg2pdf-2.9.0.umd.min.js')})().catch(error=>{pdfLibraries=null;throw error});
+    return pdfLibraries;
+  }
+  function focusFigureSvg(){
+    const figure=plainFigureSvg();
+    // Standard PDF fonts keep these single-view exports in sans/monospace;
+    // Computer Modern remains exclusive to the separate 2×2 figures.
+    figure.querySelector('style').textContent='.edge{fill:none;stroke:#536780}.plot-frame{fill:none;stroke:#91a3b8;stroke-width:1.2}';
+    for(const text of figure.querySelectorAll('text')){
+      const tick=text.classList.contains('axis-value'),axis=text.classList.contains('axis-label');
+      text.setAttribute('font-family',tick?'courier':'helvetica');
+      if(axis||tick){text.setAttribute('font-size',tick?'12':'13');text.setAttribute('fill','#52667f')}
+      text.setAttribute('font-weight',axis||Number(text.getAttribute('font-weight'))>=600?'bold':'normal');
+    }
+    // Numeric coordinates also keep the PDF converter's gradient direction
+    // identical to the SVG renderer's colour scale.
+    const gradient=figure.querySelector('#export-color-scale');
+    for(const [key,value] of Object.entries({gradientUnits:'userSpaceOnUse',x1:970,y1:655,x2:970,y2:75}))gradient.setAttribute(key,value);
+    // Expand the user-space arrow markers to ordinary paths. This preserves
+    // their seven-unit size in PDF converters that scale SVG markers by the
+    // stroke width despite markerUnits="userSpaceOnUse".
+    for(const edge of figure.querySelectorAll('.edge[marker-end]')){
+      const length=edge.getTotalLength(),tip=edge.getPointAtLength(length),before=edge.getPointAtLength(Math.max(0,length-.01));
+      const angle=Math.atan2(tip.y-before.y,tip.x-before.x),ux=Math.cos(angle),uy=Math.sin(angle);
+      const arrow=document.createElementNS('http://www.w3.org/2000/svg','path');
+      arrow.setAttribute('d',`M ${tip.x} ${tip.y} L ${tip.x-7*ux-3.5*uy} ${tip.y-7*uy+3.5*ux} L ${tip.x-7*ux+3.5*uy} ${tip.y-7*uy-3.5*ux} Z`);
+      arrow.setAttribute('fill','#536780');arrow.setAttribute('stroke','none');arrow.setAttribute('opacity',edge.getAttribute('opacity')||'1');edge.after(arrow);edge.removeAttribute('marker-end');
+    }
+    for(const target of figure.querySelectorAll('.drilldown-target'))target.remove();
+    return figure;
+  }
+  function pngBlob(figure){return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(figure)],{type:'image/svg+xml;charset=utf-8'})),image=new Image();
+    image.onload=()=>{URL.revokeObjectURL(url);try{const canvas=document.createElement('canvas');canvas.width=Number(figure.getAttribute('width'))*3;canvas.height=Number(figure.getAttribute('height'))*3;canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);canvas.toBlob(blob=>blob?resolve(blob):reject(Error('PNG export failed.')),'image/png')}catch(error){reject(error)}};
+    image.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Could not render the graph for PNG export.'))};image.src=url;
+  })}
+  async function pdfBlob(figure){
+    await ensurePdfLibraries();
+    const width=Number(figure.getAttribute('width'))*.75,height=Number(figure.getAttribute('height'))*.75;
+    const pdf=new window.jspdf.jsPDF({orientation:width>=height?'landscape':'portrait',unit:'pt',format:[width,height],compress:true,precision:8});
+    figure.style.position='absolute';figure.style.left='-100000px';document.body.append(figure);
+    try{await pdf.svg(figure,{x:0,y:0,width,height})}finally{figure.remove()}
+    return pdf.output('blob');
+  }
+  async function exportFocus(format){
+    if(busy||!formats.includes(format))return;
+    busy=true;notify();
+    try{
+      const figure=focusFigureSvg(),slug=value=>String(value).replace(/[^a-z0-9_-]+/gi,'_');
+      const filename=[DATA.experiment||'experiment',DATA.flavor,DATA.distance,DATA.threshold_rule||'default',DATA.parent_spot_id||'roundel','internal'].map(slug).join('__')+'.'+format;
+      const blob=format==='png'?await pngBlob(figure):format==='pdf'?await pdfBlob(figure):new Blob([new XMLSerializer().serializeToString(figure)],{type:'image/svg+xml;charset=utf-8'});
+      const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+      busy=false;notify();
+    }catch(error){busy=false;notify(error.message||'Export failed. Please try again.');console.error(error)}
+  }
+  window.addEventListener('message',event=>{
+    if(event.source!==window.parent)return;
+    if(event.data?.type==='alice.obn_flat.focus_export_query')notify();
+    if(event.data?.type==='alice.obn_flat.focus_export')exportFocus(event.data.format);
+  });
+  notify();
+})();
+
+</script>
+<!-- OBN_FOCUS_EXPORT_END -->
+</body>
+</html>
