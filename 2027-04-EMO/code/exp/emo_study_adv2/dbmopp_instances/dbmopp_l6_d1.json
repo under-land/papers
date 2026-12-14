@@ -1,0 +1,118 @@
+{
+  "attractors": [
+    [
+      [
+        0.16983123203838602,
+        0.38590862077137905
+      ],
+      [
+        0.8741270778426978,
+        -0.6092977126310279
+      ],
+      [
+        0.019047019277830007,
+        -0.16853253065618043
+      ],
+      [
+        0.643369440439303,
+        0.7517231010189526
+      ],
+      [
+        -0.8018418499607156,
+        -0.15798330551918993
+      ],
+      [
+        -0.7024363223665488,
+        0.7147515454308957
+      ],
+      [
+        0.06130404376913758,
+        -0.7975246599542287
+      ],
+      [
+        0.6586793265068384,
+        -0.05602872295556786
+      ]
+    ],
+    [
+      [
+        0.10030882921178783,
+        0.362027589503527
+      ],
+      [
+        0.90195999048287,
+        -0.670664733401331
+      ],
+      [
+        0.05509066537257096,
+        -0.11900069339941875
+      ],
+      [
+        0.6752665038374067,
+        0.7966913195794239
+      ],
+      [
+        -0.7605267198783754,
+        -0.13162632703506535
+      ],
+      [
+        -0.6633684949124838,
+        0.7324278868984537
+      ],
+      [
+        0.07661865891105674,
+        -0.8309369271678567
+      ]
+    ]
+  ],
+  "generator": {
+    "original_matlab": "https://github.com/fieldsend/DBMOPP_generator",
+    "package": "desdeo-problem",
+    "source": "https://github.com/industrial-optimization-group/desdeo-problem",
+    "source_commit": "abf4ef6efd6f8a8c8539efacd177bee9cb1df1ed",
+    "version": "1.5.0"
+  },
+  "parameters": {
+    "constraint_type": 0,
+    "k": 2,
+    "n": 10,
+    "ndo": 0,
+    "ndr": 1,
+    "ngp": 1,
+    "nlp": 6,
+    "nm": 10000,
+    "pareto_set_type": 0,
+    "prop_constraint_checker": 0.0,
+    "prop_neutral": 0.0,
+    "vary_objective_scales": false,
+    "vary_sol_density": false
+  },
+  "pi1": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false
+  ],
+  "pi2": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true
+  ],
+  "rescale_constant": 0.0,
+  "rescale_multiplier": 1.0,
+  "schema": "alice.dbmopp.type0.v1",
+  "seed": 2026110161
+}

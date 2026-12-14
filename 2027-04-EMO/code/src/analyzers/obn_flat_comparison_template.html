@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four-view flat OBN comparison</title>
+<style id="comparison-fonts">
+__COMPARISON_FONT_CSS__
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaf0f6;color:#17283d;font:14px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.toolbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid #cbd6e4}.toolbar strong{font-size:16px}.toolbar span{color:#52647b}.actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.actions label{white-space:nowrap;color:#52647b}.actions select{padding:7px;border:1px solid #a7b9cc;border-radius:5px;background:#fff;color:#17283d}.export-buttons{display:grid;grid-template-columns:repeat(3,max-content);gap:6px}.toolbar button{padding:8px 13px;border:1px solid #1d5e98;border-radius:6px;background:#1d5e98;color:#fff;font-weight:650;cursor:pointer;white-space:nowrap}.toolbar button:hover{background:#154a78}.toolbar button:disabled{opacity:.5;cursor:wait}
+.notice{margin:10px auto 0;max-width:1400px;padding:8px 13px;border:1px solid #b8cce3;border-radius:5px;background:#f8fbff;color:#315476}.notice:empty{display:none}.figure{padding:12px 18px 20px;text-align:center}.figure canvas{display:block;width:min(100%,1400px);height:auto;margin:auto;background:#fff;box-shadow:0 5px 25px #1c2d4530}.hint{margin:8px 0;color:#52647b;font-size:12px}
+</style>
+</head>
+<body>
+<div class="toolbar"><strong id="figure-title">Four-view flat OBN comparison</strong><span id="settings-summary"></span><div class="actions"><label for="font-scale">Figure font size</label><select id="font-scale"><option value="1">1em</option><option value="1.25">1.25em</option><option value="1.5">1.5em</option><option value="1.75">1.75em</option><option value="2">2em</option><option value="2.25">2.25em</option><option value="2.5">2.5em</option><option value="2.75">2.75em</option><option value="3">3em</option></select><label for="preview-mode">Preview</label><select id="preview-mode"><option value="annotated">Annotated</option><option value="plain">Plain</option></select><div class="export-buttons"><button id="save-png" type="button" disabled>Save annotated PNG</button><button id="save-svg" type="button" disabled>Save annotated SVG</button><button id="save-pdf" type="button" disabled>Save annotated PDF</button><button id="save-plain-png" type="button" disabled>Save plain PNG</button><button id="save-plain-svg" type="button" disabled>Save plain SVG</button><button id="save-plain-pdf" type="button" disabled>Save plain PDF</button></div></div></div>
+<p id="notice" class="notice"></p>
+<div class="figure"><canvas id="plate" width="4800" height="3600" role="img" aria-label="Publication-resolution two-by-two comparison of population and archive OBN views"></canvas><p class="hint" id="resolution-hint">The preview is scaled to fit. The downloaded PNG retains all 4800 × 3600 pixels.</p></div>
+__COMPARISON_PDF_LIBRARIES__
+<script>
+"use strict";
+__COMPARISON_VECTOR_SCRIPT__
+const FIGURE=__COMPARISON_DATA__,canvas=document.getElementById("plate"),saveButton=document.getElementById("save-png"),savePlainButton=document.getElementById("save-plain-png"),previewMode=document.getElementById("preview-mode"),fontScaleChoice=document.getElementById("font-scale");
+let ctx=canvas.getContext("2d");
+const FIGURE_FONT='"Computer Modern"';
+let figureFontsReady=false,exportBusy=false;
+function setExportBusy(busy){exportBusy=busy;for(const button of document.querySelectorAll('.export-buttons button'))button.disabled=busy||!figureFontsReady;for(const choice of [fontScaleChoice,previewMode])choice.disabled=busy}
+function requestedSettings(){try{return JSON.parse(decodeURIComponent(location.hash.slice(1)))}catch{return {}}}
+const requested=requestedSettings(),clamp=(value,low,high,fallback)=>Number.isFinite(Number(value))?Math.min(high,Math.max(low,Number(value))):fallback;
+const FONT_SCALES=[1,1.25,1.5,1.75,2,2.25,2.5,2.75,3],FONT_SCALE_KEY="alice.obn_flat.comparison_font_scale";
+function savedFontScale(){try{return Number(sessionStorage.getItem(FONT_SCALE_KEY))}catch{return NaN}}
+const requestedFont=Number(requested.fontScale),storedFont=savedFontScale();
+const SETTINGS={spotScale:clamp(requested.spotScale,.25,2.5,1),lineScale:clamp(requested.lineScale,.1,3,1),showLines:requested.showLines!==false,colorMode:requested.colorMode==="first_iteration"?"first_iteration":"fitness",notice:String(requested.notice||""),previewMode:requested.previewMode==="plain"?"plain":"annotated",fontScale:FONT_SCALES.includes(requestedFont)?requestedFont:FONT_SCALES.includes(storedFont)?storedFont:1};
+fontScaleChoice.value=String(SETTINGS.fontScale);
+document.getElementById("figure-title").textContent=`${FIGURE.setting} · ${FIGURE.experiment} · ${FIGURE.distance} · ${FIGURE.threshold_rule||"default"}`;
+function updateSettingsSummary(){document.getElementById("settings-summary").textContent=`Roundels ${SETTINGS.spotScale.toFixed(2)}× · edges ${SETTINGS.showLines?SETTINGS.lineScale.toFixed(2)+"×":"hidden"} · ${SETTINGS.colorMode==="fitness"?"fitness":"earliest timestep"} colour · font ${SETTINGS.fontScale}em`}
+updateSettingsSummary();
+document.getElementById("notice").textContent=SETTINGS.notice;
+function plateGeometry(mode){const extra=SETTINGS.fontScale-1,annotated=mode==="annotated",panelWidth=2260+350*extra,topInset=(annotated?205:155)+(annotated?160:120)*extra,bottomInset=195+100*extra,frameHeight=annotated?1110:1300,panelHeight=topInset+frameHeight+bottomInset,firstY=annotated?300+220*extra:90,secondY=firstY+panelHeight+(annotated?70:120),firstX=100,secondX=firstX+panelWidth+80,panels=[{x:firstX,y:firstY,w:panelWidth,h:panelHeight},{x:secondX,y:firstY,w:panelWidth,h:panelHeight},{x:firstX,y:secondY,w:panelWidth,h:panelHeight},{x:secondX,y:secondY,w:panelWidth,h:panelHeight}],lastBottom=secondY+panelHeight,footerFirst=lastBottom+110+40*extra,footerSecond=lastBottom+155+95*extra;return{panels,width:2*panelWidth+280,height:annotated?Math.ceil(footerSecond+55+35*extra):Math.ceil(lastBottom+90),footerFirst,footerSecond,topInset,frameHeight}}
+const PANEL_TITLES=["(a) population/decision","(b) population/objective","(c) archive/decision","(d) archive/objective"];
+function axisNumber(value){if(!Number.isFinite(value))return"n/a";const magnitude=Math.abs(value);return magnitude>=1e6||magnitude>0&&magnitude<1e-4?value.toExponential(5):Number(value.toPrecision(6)).toString()}
+function color(value){const t=Math.max(0,Math.min(1,value)),stops=[[16,42,107],[123,61,131],[255,59,48]],position=t*2,index=Math.min(1,Math.floor(position)),fraction=position-index;return `rgb(${stops[index].map((part,k)=>Math.round(part*(1-fraction)+stops[index+1][k]*fraction)).join(",")})`}
+function normalize(value,low,high){return high>low?(value-low)/(high-low):.5}
+function fitness(view,node){const volume=Number(view.fitness_scale?.normalization_volume),value=Number(node.quality);return Number.isFinite(value)?value/(volume>0?volume:1):0}
+function nodeCoordinates(view,node){return view.layout_mode==="objective_space_2d"&&Array.isArray(node.objective_centroid)?{x:Number(node.objective_centroid[0]),y:Number(node.objective_centroid[1])}:{x:Number(node.x),y:Number(node.y)}}
+function bounds(points){const xs=points.map(point=>point.x).filter(Number.isFinite),ys=points.map(point=>point.y).filter(Number.isFinite),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),spanX=Math.max(maxX-minX,1e-9),spanY=Math.max(maxY-minY,1e-9);return{centerX:(minX+maxX)/2,centerY:(minY+maxY)/2,spanX:spanX*1.1,spanY:spanY*1.1}}
+function panelGeometry(view,panel,layout){const extra=SETTINGS.fontScale-1,leftInset=260+150*extra,frame={x:panel.x+leftInset,y:panel.y+layout.topInset,w:1630,h:layout.frameHeight},points=view.nodes.map(node=>nodeCoordinates(view,node)),range=bounds(points),scale=Math.min(frame.w/range.spanX,frame.h/range.spanY),centerX=frame.x+frame.w/2,centerY=frame.y+frame.h/2;return{frame,points,range,scale,at(point){return{x:centerX+(point.x-range.centerX)*scale,y:centerY-(point.y-range.centerY)*scale}},xEnds:[range.centerX-frame.w/(2*scale),range.centerX+frame.w/(2*scale)],yEnds:[range.centerY-frame.h/(2*scale),range.centerY+frame.h/(2*scale)]}}
+// Keep the interface's system font; only text in the 2×2 canvas uses Computer Modern.
+function line(text,x,y,font,colorValue="#1a2c43",align="left"){ctx.fillStyle=colorValue;ctx.font=font.replace(/(\d+(?:\.\d+)?)px/g,(_,size)=>`${Number(size)*SETTINGS.fontScale}px`).replace(/(?:system-ui|ui-monospace).*$/,FIGURE_FONT);ctx.textAlign=align;ctx.textBaseline="alphabetic";ctx.fillText(String(text),x,y)}
+function drawInitialStar(point,size){ctx.save();ctx.globalAlpha=1;ctx.fillStyle="#fff200";ctx.beginPath();for(let i=0;i<10;i++){const angle=-Math.PI/2+i*Math.PI/5,r=i%2?size*.4:size,x=point.x+r*Math.cos(angle),y=point.y+r*Math.sin(angle);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath();ctx.fill();ctx.restore()}
+function drawArrow(x,y,angle,size){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-size*Math.cos(angle-.48),y-size*Math.sin(angle-.48));ctx.lineTo(x-size*Math.cos(angle+.48),y-size*Math.sin(angle+.48));ctx.closePath();ctx.fill()}
+function drawEdge(source,target,edge,radii,unit,maxCount){const A=source.point,B=target.point,dx=B.x-A.x,dy=B.y-A.y,length=Math.hypot(dx,dy),from=radii(source.node).outer+5*unit,to=radii(target.node).outer+7*unit,weight=(Number(edge.run_count)||0)/maxCount;ctx.save();ctx.globalAlpha=.22+.6*weight;ctx.strokeStyle="#536780";ctx.fillStyle="#536780";ctx.lineWidth=(.7+2.8*weight)*SETTINGS.lineScale*unit;ctx.lineCap="round";ctx.beginPath();let tip,angle;if(source.node.id===target.node.id){const radius=Math.max(18*unit,radii(source.node).outer),x=A.x,y=A.y;ctx.moveTo(x+radius*.65,y-radius*.65);ctx.bezierCurveTo(x+radius*2.2,y-radius*2.2,x-radius*2.2,y-radius*2.2,x-radius*.65,y-radius*.65);tip={x:x-radius*.65,y:y-radius*.65};angle=2.4}else if(length<from+to+4*unit){const ux=length>0?dx/length:1,uy=length>0?dy/length:0,bend=Math.max(15*unit,from+to),control={x:(A.x+B.x)/2-uy*bend,y:(A.y+B.y)/2+ux*bend};ctx.moveTo(A.x,A.y);ctx.quadraticCurveTo(control.x,control.y,B.x,B.y);tip=B;angle=Math.atan2(B.y-control.y,B.x-control.x)}else{const ux=dx/length,uy=dy/length,start={x:A.x+ux*from,y:A.y+uy*from};tip={x:B.x-ux*to,y:B.y-uy*to};angle=Math.atan2(uy,ux);ctx.moveTo(start.x,start.y);ctx.lineTo(tip.x,tip.y)}ctx.stroke();drawArrow(tip.x,tip.y,angle,8*unit);ctx.restore()}
+function drawRoundel(node,point,radii,fill){const size=radii(node);ctx.save();ctx.globalAlpha=.28;ctx.fillStyle=fill;ctx.beginPath();ctx.arc(point.x,point.y,size.outer,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;ctx.beginPath();ctx.arc(point.x,point.y,size.inner,0,Math.PI*2);ctx.fill();ctx.lineWidth=size.border;ctx.strokeStyle="#111";ctx.beginPath();ctx.arc(point.x,point.y,size.outer,0,Math.PI*2);ctx.stroke();ctx.restore()}
+function panelColor(view,node,fitnessMin,fitnessMax){return SETTINGS.colorMode==="first_iteration"?color(normalize(Number(node.first_iteration),Number(view.time_color.minimum),Number(view.time_color.maximum))):color(normalize(fitness(view,node),fitnessMin,fitnessMax))}
+function drawColorAxis(view,frame,panel,fitMin,fitMax,tickFont){
+  const x=frame.x+frame.w+38,width=44,gradient=ctx.createLinearGradient(0,frame.y+frame.h,0,frame.y);
+  gradient.addColorStop(0,"#102a6b");gradient.addColorStop(.5,"#7b3d83");gradient.addColorStop(1,"#ff3b30");
+  ctx.fillStyle=gradient;ctx.fillRect(x,frame.y,width,frame.h);
+  ctx.strokeStyle="#8da2bb";ctx.lineWidth=2.5;ctx.strokeRect(x,frame.y,width,frame.h);
+  const low=SETTINGS.colorMode==="fitness"?fitMin:Number(view.time_color.minimum);
+  const high=SETTINGS.colorMode==="fitness"?fitMax:Number(view.time_color.maximum);
+  line(axisNumber(high),x+width+16,frame.y+10+35*(SETTINGS.fontScale-1),tickFont,"#52647b");
+  line(axisNumber(low),x+width+16,frame.y+frame.h,tickFont,"#52647b");
+  ctx.save();ctx.translate(panel.x+panel.w-47-40*(SETTINGS.fontScale-1),frame.y+frame.h/2);ctx.rotate(-Math.PI/2);
+  line(SETTINGS.colorMode==="fitness"?"normalised hypervolume":"Earliest generation",0,0,"600 43px system-ui","#334e6e","center");ctx.restore();
+}
+function drawPanel(view,panel,index,mode,layout){
+  ctx.fillStyle="#fff";ctx.fillRect(panel.x,panel.y,panel.w,panel.h);
+  ctx.strokeStyle="#d2dce8";ctx.lineWidth=2;ctx.strokeRect(panel.x+.5,panel.y+.5,panel.w-1,panel.h-1);
+  const extra=SETTINGS.fontScale-1;
+  line(PANEL_TITLES[index],panel.x+75*SETTINGS.fontScale,panel.y+86+75*extra,"650 64px system-ui");
+  if(mode==="annotated"){
+    if(SETTINGS.fontScale>=2){
+      const firstY=panel.y+86+75*extra+48*SETTINGS.fontScale;
+      line(`${view.nodes.length} roundels · ${view.edges.length} directed edges · ${view.runs} runs`,panel.x+75*SETTINGS.fontScale,firstY,"34px system-ui","#53657b");
+      line(`threshold D = ${axisNumber(Number(view.threshold))}`,panel.x+75*SETTINGS.fontScale,firstY+38*SETTINGS.fontScale,"34px system-ui","#53657b");
+    }else line(`${view.nodes.length} roundels · ${view.edges.length} directed edges · ${view.runs} runs · threshold ${axisNumber(Number(view.threshold))}`,panel.x+75*SETTINGS.fontScale,panel.y+144+160*extra,"34px system-ui","#53657b");
+  }
+  const geometry=panelGeometry(view,panel,layout),frame=geometry.frame,unit=Math.min(frame.w/820,frame.h/580);
+  const positions=new Map(view.nodes.map((node,i)=>[node.id,{node,point:geometry.at(geometry.points[i])}]));
+  const maxMerged=Math.max(1,...view.nodes.map(node=>Number(node.w_merged)||0));
+  const maxLeave=Math.max(1,...view.nodes.map(node=>Number(node.w_leave)||0));
+  const maxStop=Math.max(1,...view.nodes.map(node=>Number(node.w_stop)||0));
+  const maxEdge=Math.max(1,...view.edges.map(edge=>Number(edge.run_count)||0));
+  const radii=node=>{const inner=(3+14*Math.sqrt((Number(node.w_merged)||0)/maxMerged))*SETTINGS.spotScale*unit,ring=(Number(node.w_leave)||0)>0?(2+12*Math.sqrt((Number(node.w_leave)||0)/maxLeave))*SETTINGS.spotScale*unit:0;return{inner,outer:inner+ring,border:(.8+5*Math.sqrt((Number(node.w_stop)||0)/maxStop))*SETTINGS.spotScale*unit}};
+  ctx.strokeStyle="#8da2bb";ctx.lineWidth=2.5;ctx.strokeRect(frame.x,frame.y,frame.w,frame.h);
+  if(SETTINGS.showLines)for(const edge of view.edges){const source=positions.get(edge.source),target=positions.get(edge.target);if(source&&target)drawEdge(source,target,edge,radii,unit,maxEdge)}
+  const qualities=view.nodes.map(node=>fitness(view,node)).filter(Number.isFinite),fitMin=Math.min(...qualities),fitMax=Math.max(...qualities);
+  for(const node of [...view.nodes].sort((a,b)=>radii(b).outer-radii(a).outer)){const located=positions.get(node.id);drawRoundel(node,located.point,radii,panelColor(view,node,fitMin,fitMax))}
+  // Draw stars last so overlapping roundels cannot hide initial states.
+  for(const node of view.nodes)if(node.contains_initial??(Number(node.first_iteration)===Number(view.time_color.minimum)))drawInitialStar(positions.get(node.id).point,10*unit);
+  const tickFont="34px ui-monospace,SFMono-Regular,Menlo,monospace";
+  line(axisNumber(geometry.xEnds[0]),frame.x,frame.y+frame.h+50*SETTINGS.fontScale,tickFont,"#52647b","center");
+  line(axisNumber(geometry.xEnds[1]),frame.x+frame.w,frame.y+frame.h+50*SETTINGS.fontScale,tickFont,"#52647b","center");
+  line(axisNumber(geometry.yEnds[1]),frame.x-17,frame.y+9+35*(SETTINGS.fontScale-1),tickFont,"#52647b","right");
+  line(axisNumber(geometry.yEnds[0]),frame.x-17,frame.y+frame.h,tickFont,"#52647b","right");
+  line(view.axis_labels?.[0]||"Dimension 1",frame.x+frame.w/2,frame.y+frame.h+112*SETTINGS.fontScale,"600 43px system-ui","#334e6e","center");
+  ctx.save();ctx.translate(panel.x+47+40*(SETTINGS.fontScale-1),frame.y+frame.h/2);ctx.rotate(-Math.PI/2);
+  line(view.axis_labels?.[1]||"Dimension 2",0,0,"600 43px system-ui","#334e6e","center");ctx.restore();
+  drawColorAxis(view,frame,panel,fitMin,fitMax,tickFont);
+}
+let activeMode=SETTINGS.previewMode;
+function drawPlate(mode=activeMode){
+  activeMode=mode==="plain"?"plain":"annotated";previewMode.value=activeMode;
+  if(!figureFontsReady)return;
+  const layout=plateGeometry(activeMode);
+  if(canvas.width!==layout.width||canvas.height!==layout.height){canvas.width=layout.width;canvas.height=layout.height}
+  document.getElementById("resolution-hint").textContent=`The preview is scaled to fit. The downloaded PNG retains all ${layout.width} × ${layout.height} pixels. SVG and PDF preserve the same figure as vectors.`;
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,layout.width,layout.height);
+  if(activeMode==="annotated"){
+    const extra=SETTINGS.fontScale-1;
+    line(SETTINGS.fontScale>=2.5?"Optimisation behaviour networks · 2×2 comparison":"Optimisation behaviour networks · four-view comparison",100,125+95*extra,"700 69px system-ui");
+    line(`${FIGURE.setting}   /   ${FIGURE.experiment}   /   ${FIGURE.distance}   /   ${FIGURE.threshold_rule||"default"}`,100,194+150*extra,"40px system-ui","#4b617a");
+    line(`Roundel size ${SETTINGS.spotScale.toFixed(2)}×   ·   edge size ${SETTINGS.lineScale.toFixed(2)}×   ·   edges ${SETTINGS.showLines?"shown":"hidden"}   ·   colour ${SETTINGS.colorMode==="fitness"?"normalised hypervolume":"earliest generation"}`,100,242+215*extra,"34px system-ui","#60758e");
+  }
+  FIGURE.views.forEach((view,index)=>drawPanel(view,layout.panels[index],index,activeMode,layout));
+  if(activeMode==="annotated"){
+    line(SETTINGS.fontScale>=2?"Independent genome MDS · raw fitness-objective axes · panel-specific ranges.":"Genome panels are independent MDS projections. Fitness panels use raw objective values. Axis ranges are panel-specific.",100,layout.footerFirst,"34px system-ui","#425a75");
+    line(SETTINGS.fontScale>=2?"Roundel: core = merging; ring = departures; outline = terminal runs; star = initial state. Edges = run counts.":"Roundel: inner area = merged transitions; outer ring = departures; black outline = terminal runs; yellow star = initial state. Directed edges encode run counts.",100,layout.footerSecond,"34px system-ui","#425a75");
+  }
+  setExportBusy(exportBusy);
+}
+function filename(mode,format='png'){const slug=value=>String(value).toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,""),scale=value=>value.toFixed(2).replace(".","p"),edges=SETTINGS.showLines?`line${scale(SETTINGS.lineScale)}`:"edges_hidden";return`flat_obn_2x2_${slug(FIGURE.setting)}_${slug(FIGURE.experiment)}_${slug(FIGURE.distance)}_${slug(FIGURE.threshold_rule||"default")}_${mode}_${SETTINGS.colorMode}_font${scale(SETTINGS.fontScale)}_spot${scale(SETTINGS.spotScale)}_${edges}.${format}`}
+function figureSvg(mode){if(!figureFontsReady)throw Error('Figure fonts are not loaded');const layout=plateGeometry(mode),native=ctx,vector=new OBNVectorContext(layout.width,layout.height,document.getElementById('comparison-fonts').textContent);try{ctx=vector;drawPlate(mode)}finally{ctx=native;drawPlate(mode)}return vector.svg()}
+function downloadFigure(blob,name){const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+function exportSvg(mode){if(!figureFontsReady)return;const svg=figureSvg(mode);downloadFigure(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'}),filename(mode,'svg'))}
+async function exportPdf(mode){if(!figureFontsReady||exportBusy)return;const name=filename(mode,'pdf');setExportBusy(true);try{const svg=figureSvg(mode),blob=await svgFigurePdf(svg);downloadFigure(blob,name)}catch(error){console.error(error);document.getElementById('notice').textContent='PDF export failed. Reload the figure and try again.'}finally{setExportBusy(false)}}
+function exportPng(mode){if(!figureFontsReady||exportBusy)return;drawPlate(mode);setExportBusy(true);canvas.toBlob(blob=>{setExportBusy(false);if(!blob){alert("PNG export failed.");return}downloadFigure(blob,filename(mode))},"image/png")}
+saveButton.addEventListener("click",()=>exportPng("annotated"));savePlainButton.addEventListener("click",()=>exportPng("plain"));
+document.getElementById('save-svg').addEventListener('click',()=>exportSvg('annotated'));document.getElementById('save-plain-svg').addEventListener('click',()=>exportSvg('plain'));
+document.getElementById('save-pdf').addEventListener('click',()=>exportPdf('annotated'));document.getElementById('save-plain-pdf').addEventListener('click',()=>exportPdf('plain'));
+previewMode.addEventListener("change",()=>drawPlate(previewMode.value));
+fontScaleChoice.addEventListener("change",()=>{const value=Number(fontScaleChoice.value);if(!FONT_SCALES.includes(value))return;SETTINGS.fontScale=value;try{sessionStorage.setItem(FONT_SCALE_KEY,String(value))}catch{}window.parent.postMessage({type:"alice.obn_flat.comparison_font_scale",value},"*");updateSettingsSummary();drawPlate(activeMode)});
+// Explicitly load both weights before drawing or enabling any export.
+// Merely awaiting document.fonts.ready can finish before a canvas requests a face.
+Promise.all([400,700].map(weight=>document.fonts.load(`${weight} 34px ${FIGURE_FONT}`))).then(faces=>{
+  if(faces.some(group=>!group.length||group.some(face=>face.status!=="loaded")))throw Error("Font unavailable");
+  figureFontsReady=true;drawPlate(activeMode);
+}).catch(()=>{document.getElementById("notice").textContent="Could not load the embedded Computer Modern fonts. Reload this figure before exporting."});
+</script>
+</body>
+</html>

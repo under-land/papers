@@ -1,0 +1,90 @@
+{
+  "attractors": [
+    [
+      [
+        0.522299971011603,
+        0.4774040818239983
+      ],
+      [
+        -0.5801669917731617,
+        0.6814323906748782
+      ],
+      [
+        -0.2462392704471459,
+        0.1693212762967552
+      ],
+      [
+        0.6187750671961875,
+        -0.35175220239357974
+      ]
+    ],
+    [
+      [
+        0.41740207086801273,
+        0.6158807203210297
+      ],
+      [
+        -0.632728863048919,
+        0.5465430625442699
+      ],
+      [
+        -0.1328135026579892,
+        0.1459195853111987
+      ],
+      [
+        0.7051772881439765,
+        -0.342836293506515
+      ]
+    ]
+  ],
+  "generator": {
+    "original_matlab": "https://github.com/fieldsend/DBMOPP_generator",
+    "package": "desdeo-problem",
+    "source": "https://github.com/industrial-optimization-group/desdeo-problem",
+    "source_commit": "abf4ef6efd6f8a8c8539efacd177bee9cb1df1ed",
+    "version": "1.5.0"
+  },
+  "parameters": {
+    "constraint_type": 0,
+    "k": 2,
+    "n": 10,
+    "ndo": 0,
+    "ndr": 0,
+    "ngp": 1,
+    "nlp": 3,
+    "nm": 10000,
+    "pareto_set_type": 0,
+    "prop_constraint_checker": 0.0,
+    "prop_neutral": 0.0,
+    "vary_objective_scales": false,
+    "vary_sol_density": false
+  },
+  "pi1": [
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false
+  ],
+  "pi2": [
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true
+  ],
+  "rescale_constant": 0.0,
+  "rescale_multiplier": 1.0,
+  "schema": "alice.dbmopp.type0.v1",
+  "seed": 2026110130
+}

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.matplotlib/
+run-*/
+progress.png
+analysis/
+.alice-line/
+.alice-remote.json
+# Study instance data is generated input, never public source.
+instances/
+# macOS metadata in any directory
+.DS_Store
+# PySwarms' default reporter output
+report.log
+report.log.*
+.alice-artifacts/

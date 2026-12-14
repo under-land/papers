@@ -1,0 +1,126 @@
+{
+  "attractors": [
+    [
+      [
+        0.7022361185275517,
+        -0.5313047333273323
+      ],
+      [
+        -0.04969587350857303,
+        -0.7336730642396879
+      ],
+      [
+        -0.36827691764928255,
+        0.4248063709256239
+      ],
+      [
+        0.10749643340856342,
+        0.7431150382840525
+      ],
+      [
+        -0.8404160358941082,
+        -0.40959415993319825
+      ],
+      [
+        0.7723154483575169,
+        0.1932822480469143
+      ],
+      [
+        -0.002821932566207608,
+        -0.2038017935425242
+      ],
+      [
+        -0.8538774875025257,
+        0.7752442306193026
+      ],
+      [
+        0.7345204908586023,
+        0.844482734258111
+      ]
+    ],
+    [
+      [
+        0.5431691135509221,
+        -0.5978626501955998
+      ],
+      [
+        -0.03965088704497363,
+        -0.8934716717236061
+      ],
+      [
+        -0.33996679018661363,
+        0.27974551397155845
+      ],
+      [
+        0.19156569486822317,
+        0.8493576104420493
+      ],
+      [
+        -0.8628362753937373,
+        -0.2884873577320391
+      ],
+      [
+        0.7114152971657453,
+        0.2859023677536744
+      ],
+      [
+        -0.09335839293811435,
+        -0.24268167442759697
+      ],
+      [
+        -0.879823351521905,
+        0.8574627153584867
+      ]
+    ]
+  ],
+  "generator": {
+    "original_matlab": "https://github.com/fieldsend/DBMOPP_generator",
+    "package": "desdeo-problem",
+    "source": "https://github.com/industrial-optimization-group/desdeo-problem",
+    "source_commit": "abf4ef6efd6f8a8c8539efacd177bee9cb1df1ed",
+    "version": "1.5.0"
+  },
+  "parameters": {
+    "constraint_type": 0,
+    "k": 2,
+    "n": 10,
+    "ndo": 0,
+    "ndr": 1,
+    "ngp": 1,
+    "nlp": 7,
+    "nm": 10000,
+    "pareto_set_type": 0,
+    "prop_constraint_checker": 0.0,
+    "prop_neutral": 0.0,
+    "vary_objective_scales": false,
+    "vary_sol_density": false
+  },
+  "pi1": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+  ],
+  "pi2": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false
+  ],
+  "rescale_constant": 0.0,
+  "rescale_multiplier": 1.0,
+  "schema": "alice.dbmopp.type0.v1",
+  "seed": 2026110171
+}

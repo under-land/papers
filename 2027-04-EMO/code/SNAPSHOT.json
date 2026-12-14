@@ -1,0 +1,163 @@
+{
+  "added_files": {
+    "README.md": "Describe the scope of validation and optional-test skips accurately.",
+    "exp/emo_study_adv2_2/README.md": "Public study entry guide.",
+    "exp/emo_study_adv2_2/_coco.py": "Unchanged required COCO constants and function bodies extracted from the excluded predecessor study; no predecessor run configuration included."
+  },
+  "coco_extraction_ast_verified": true,
+  "excluded_categories": [
+    "all other runnable study configurations",
+    "Git metadata/history",
+    "agent instructions",
+    "local environments/caches/logs/results",
+    "draft paper notes, copied papers and generated help figures",
+    "tests specific to excluded study configurations",
+    "unused legacy root problem-library prototype",
+    "LON-specific optional dependency files and documentation (unused by the two included studies)",
+    "general solver demos and tutorial notebooks",
+    "general help and optional-backend guides",
+    "optional D-Wave sampler dependency file (unused by the included studies)"
+  ],
+  "modified_from_source": {
+    "exp/emo_study_adv2/README.md": "Restore the separate-generator environment explanation referenced by the retained helper.",
+    "exp/emo_study_adv2/manifest.md": "Use publication-facing terminology.",
+    "exp/emo_study_adv2_2/common.py": "Redirect COCO dependency to the main-study helper, preserving parameters and factory bodies.",
+    "exp/emo_study_adv2_2/manifest.md": "Replace operational submission advice with a scientific computational-cost statement.",
+    "go.py": "Require an explicit study path instead of defaulting to an omitted configuration; experiment execution logic unchanged.",
+    "go_parallel.py": "Require an explicit study path instead of defaulting to an omitted configuration; experiment execution logic unchanged.",
+    "setup.sh": "Point setup guidance at the included main study and enforce Python >=3.11, required by pinned jMetalPy; Python 3.12 is the validated environment.",
+    "src/analyzers/lon_clustering.py": "Keep optional import guidance accurate after excluding the unused LON clustering requirements file.",
+    "src/analyzers/lonkit_adapter.py": "Keep optional import guidance accurate after excluding the unused LON requirements file.",
+    "src/problems/descriptions/README.md": "Complete the shipped problem-description index.",
+    "src/problems/descriptions/cec2009_uf.md": "Document the unit-cube map for both configured dimensions rather than hard-coding 30.",
+    "src/remote_lock.py": "Describe the generic execution-lock interface without referring to a separate operational system; locking behaviour unchanged.",
+    "src/solvers/dwave_trace/__init__.py": "Remove documentation pointer to omitted optional-backend help guide; code unchanged.",
+    "src/solvers/dwave_wrappers.py": "Keep lazy optional-backend guidance accurate after excluding the unused D-Wave requirements file; solver behaviour unchanged.",
+    "tests/test_bbob_pair.py": "Exercise the same benchmark/serialization contracts using the retained pre-study's 20 pairs and three optimisers.",
+    "tests/test_candidate_cooccurrence.py": "Omit the excluded study's backfill wiring test; retain generic and main-study tests.",
+    "tests/test_dbmopp.py": "Use the 20 retained authoritative DBMOPP instances for generic benchmark tests.",
+    "tests/test_experiment_lines.py": "Retain the four pre-study tests; omit tests of excluded study configurations.",
+    "tests/test_flat_global_extensions.py": "Limit backfill configuration coverage to the retained pre-study.",
+    "tests/test_random_sat_archive.py": "Keep portable instance/archive tests and omit excluded study wiring."
+  },
+  "numerical_changes": "None intended; library computation and study settings retained.",
+  "purpose": "Reproducibility snapshot for the pre-study and main study.",
+  "refresh": {
+    "date": "2026-12-14",
+    "file_inventory_unchanged": true,
+    "privacy_check": "Reviewed refreshed files and scanned snapshot for private repository paths and credential patterns; retained only the existing two-study inventory.",
+    "scope": "Update existing snapshot files only, preserving publication adaptations and exclusions.",
+    "source_file_sha256": {
+      "exp/emo_study_adv2_2/manifest.md": "6978f6ce5a785ce5295b43cee2ce6a04e80e99d9bb9c82ba4cdf479aeaab5174",
+      "src/analyzers/fonts/computer-modern/README.md": "a01294fc2bb9466dd5fd4162b2a559bf9dec42a74aadce0b2ada89559db8f75d",
+      "src/analyzers/obn_comparison.py": "137f29015f21868aac83865791346485236bd695cf9747133faf9aa04189d82e",
+      "src/analyzers/obn_focus_export.js": "150d1599980e465c1bb8e0fe134bec1aa989ed14582ac4d7804b5e7bcfe90fd5",
+      "src/analyzers/obn_focus_export.py": "63ff5c38dbfea0a13427e8cfdee5fed5f5e8e0d067a450140d136d3d80f4185a",
+      "src/analyzers/vendor/README.md": "04c303bbfd764fed5e5df6700d0a1e4e221a29a7566da08e760a1bc7f2b3bccf"
+    },
+    "updated_source_files": [
+      "exp/emo_study_adv2_2/manifest.md",
+      "src/analyzers/fonts/computer-modern/README.md",
+      "src/analyzers/obn_comparison.py",
+      "src/analyzers/obn_focus_export.js",
+      "src/analyzers/obn_focus_export.py",
+      "src/analyzers/vendor/README.md"
+    ],
+    "validation": {
+      "font_export_tests": {
+        "status": "passed",
+        "tests_run": 2,
+        "tests_skipped": 0
+      },
+      "retained_tests": {
+        "status": "passed",
+        "tests_run": 245,
+        "tests_skipped": 6
+      }
+    }
+  },
+  "schema": "alice.public_code_snapshot.v1",
+  "source_revision": "35bed6ad0c2e7e1fd7ad19b7f846b35f7fbb94da",
+  "source_worktree_clean": false,
+  "study_mapping": {
+    "main_study": "exp/emo_study_adv2_2",
+    "pre_study": "exp/emo_study_adv2"
+  },
+  "validation": {
+    "additive_analysis_plans_equal_to_source": 3,
+    "analysis_plan_comparison_note": "Loader-generated module names derived from absolute plan locations are normalised; all effective settings match.",
+    "classical_optimizer_smoke_runs_without_dwave": {
+      "algorithms": [
+        "a_cmaes",
+        "nsga2",
+        "moead"
+      ],
+      "population_size_each": 20,
+      "recorded_steps_each": 2,
+      "results_retained": false
+    },
+    "cli_smoke_checks": 7,
+    "coco_factory_ast_equality": true,
+    "demo_removal": "Only demo notebooks and their documentation references removed; study and library files unchanged.",
+    "documentation_review": {
+      "bundled_font_files_checksum_verified": 3,
+      "bundled_library_files_checksum_verified": 6,
+      "fresh_dependency_install_performed": false,
+      "full_archived_data_dry_runs": [
+        {
+          "configurations": 240,
+          "plan": "pre-study flat views",
+          "planned_tasks": 241
+        },
+        {
+          "configurations": 378,
+          "plan": "main-study candidate co-occurrence",
+          "planned_tasks": 379
+        },
+        {
+          "configurations": 378,
+          "plan": "main-study threshold sensitivity",
+          "planned_tasks": 757
+        }
+      ],
+      "full_study_regeneration_performed": false,
+      "markdown_files": 27,
+      "missing_local_links": 0,
+      "private_or_stale_documentation_flags": 0,
+      "python_minimum": "3.11",
+      "recommended_validated_python": "3.12",
+      "review_date": "2026-12-13",
+      "setup_shell_syntax": "valid",
+      "status": "complete"
+    },
+    "dwave_dependencies_required_by_included_studies": false,
+    "dwave_dependency_absence_check": "All 618 configurations, endpoint seeds, shared initial populations, study definitions and analysis plans match with dwave/dimod/alice_dwave_trace imports blocked.",
+    "endpoint_run_seeds_equal_to_source": 1236,
+    "experiment_configurations_equal_to_source": 618,
+    "experiment_execution": "Only temporary smoke runs were executed for validation; no complete study was executed or new research results retained.",
+    "help_removal": "General help files and documentation pointers removed; study configurations and executable code unchanged.",
+    "lon_dependencies_required_by_included_studies": false,
+    "lon_dependency_absence_check": "All 618 configurations, 1236 endpoint seeds, 412 shared initial populations, two study definitions and three analysis plans match with lonkit/sklearn imports blocked.",
+    "python": "3.12.14",
+    "selected_package_versions": {
+      "coco-experiment": "2.8.2",
+      "dill": "0.4.1",
+      "ioh": "0.3.22",
+      "jmetalpy": "1.9.0",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.3",
+      "pymoo": "0.6.2",
+      "pyswarms": "1.3.0",
+      "satqubolib": "0.1.0",
+      "scipy": "1.18.1",
+      "setuptools": "80.10.2",
+      "torchjd": "0.17.0"
+    },
+    "shared_initial_populations_equal_to_source": 412,
+    "skips": "Optional backend tests; no test failures.",
+    "study_definitions_equal_to_source": 2,
+    "tests_passed": 239,
+    "tests_run": 245,
+    "tests_skipped": 6
+  }
+}

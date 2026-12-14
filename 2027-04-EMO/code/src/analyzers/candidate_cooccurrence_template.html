@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Candidate co-occurrence · __TITLE__</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#1d3045;background:#f0f4f8}*{box-sizing:border-box}body{margin:0}header{padding:14px 22px;background:#fff;border-bottom:1px solid #ced9e4;display:flex;align-items:center;justify-content:space-between;gap:18px}h1{font-size:19px;margin:0 0 4px}header p{font-size:12px;color:#5d7184;margin:0}.app{display:grid;grid-template-columns:265px 1fr;height:calc(100vh - 76px);min-height:540px}aside{padding:20px;background:#fff;border-right:1px solid #ced9e4;overflow:auto;font-size:13px}h2{font-size:13px;margin:20px 0 9px}label{display:block;margin:16px 0 6px;font-weight:600}input[type=range]{width:100%;accent-color:#284b72}button{border:1px solid #a7b9ca;background:#fff;color:#244665;border-radius:5px;padding:8px 11px;cursor:pointer}button:hover{background:#eaf2f9}.value{float:right;font-variant-numeric:tabular-nums}.note{font-size:12px;line-height:1.5;color:#5b6e80}.legend{height:10px;background:linear-gradient(90deg,#102a6b,#7b3d83,#ff3b30);border-radius:4px;margin:12px 0 5px}.legend-labels{display:flex;justify-content:space-between;font-size:11px}.stage{position:relative;min-width:0;overflow:hidden;background:#fafcfe}canvas{display:block;width:100%;height:100%}.tooltip{position:absolute;pointer-events:none;display:none;max-width:420px;max-height:60%;overflow:hidden;background:rgba(18,35,52,.96);color:white;border-radius:6px;padding:11px;font-size:12px;line-height:1.5;box-shadow:0 4px 20px #1233}.encoding{white-space:pre-wrap;overflow-wrap:anywhere;font:12px ui-monospace,monospace}#tooltip-encoding{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;max-height:4.5em;overflow:hidden}#selection{border-top:1px solid #e0e6ee;margin-top:16px;padding-top:12px}#selection pre{max-height:220px;overflow:auto}.stats{line-height:1.8;font-variant-numeric:tabular-nums}
+#header-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}#header-actions button{white-space:nowrap}
+#fitness-dialog{width:min(1150px,96vw);max-width:none;max-height:94vh;border:1px solid #b8c6d3;border-radius:10px;padding:0;color:#1d3045;box-shadow:0 18px 70px #102a6b44}
+#fitness-dialog::backdrop{background:#10203088}.fitness-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #d8e0e8}.fitness-toolbar h2{font-size:16px;margin:0 auto 0 0}.fitness-toolbar label{font-weight:400;font-size:12px;margin:0;display:grid;gap:4px}.fitness-toolbar select{max-width:280px;padding:5px;border:1px solid #a7b9ca;border-radius:4px}.fitness-stage{position:relative;background:#fafcfe}.fitness-stage canvas{width:100%;height:clamp(300px,60vh,620px);touch-action:none}.fitness-help{margin:10px 16px;color:#536b80;font-size:12px;line-height:1.5}#fitness-tooltip{white-space:pre-line;max-height:none}#fitness-status{font-variant-numeric:tabular-nums}
+.fitness-toolbar [hidden]{display:none}
+#profile-dialog{width:min(1600px,96vw);max-width:none;max-height:94vh;border:1px solid #b8c6d3;border-radius:10px;padding:0;color:#1d3045;box-shadow:0 18px 70px #102a6b44}#profile-dialog::backdrop{background:#10203088}.profile-toolbar{display:flex;align-items:center;gap:9px;padding:12px 16px;border-bottom:1px solid #d8e0e8;background:#fff}.profile-toolbar h2{margin:0 auto 0 0;font-size:16px}.profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;background:#f4f7fa}.profile-panel{min-width:0;background:#fff;border:1px solid #d4dee7;border-radius:7px;overflow:hidden}.profile-panel h3{font-size:14px;margin:0;padding:10px 12px 2px}.profile-panel p{font-size:11px;color:#607388;margin:0;padding:0 12px 7px;min-height:27px}.profile-canvas{width:100%;height:clamp(280px,54vh,560px);display:block}.profile-green{color:#13803a}@media(max-width:900px){.profile-grid{grid-template-columns:1fr}.profile-canvas{height:360px}#profile-dialog{max-height:96vh}.app{grid-template-columns:215px 1fr}aside{padding:12px}}
+</style></head><body>
+<header><div><h1>Candidate co-occurrence</h1><p>__TITLE__ · single-individual MDS · click a candidate to focus its population neighbours</p></div><div id="header-actions"><button id="space-toggle" type="button" aria-pressed="false" hidden>Show pre-transform SAT space</button><button id="fitness-open" type="button">Fitness progression</button><button id="save-profile" type="button">Save profile</button></div></header>
+<dialog id="fitness-dialog" aria-labelledby="fitness-title">
+<div class="fitness-toolbar"><h2 id="fitness-title">Fitness progression</h2><label id="fitness-objective-label" hidden>Objective<select id="fitness-objective"></select></label><label>Show individuals for<select id="fitness-run"><option value="">Choose a run or click a line</option></select></label><button id="fitness-clear" type="button">Clear individuals</button><button id="fitness-close" type="button">Close</button></div>
+<p class="fitness-help">Each line follows the best current individual in one run. Hover for details. Click a line to show every recorded individual in that run as small dots.</p>
+<div id="fitness-stage" class="fitness-stage"><canvas id="fitness-plot" role="img" aria-label="Fitness by generation for every optimization run"></canvas><div id="fitness-tooltip" class="tooltip"></div></div>
+<p id="fitness-status" class="fitness-help" role="status"></p>
+</dialog>
+<dialog id="profile-dialog"><div class="profile-toolbar"><h2>Co-occurrence profile</h2><button id="profile-png" type="button">Save as PNG</button><button id="profile-svg" type="button">Save as SVG</button><button id="profile-close" type="button">Close</button></div><div class="profile-grid"><article class="profile-panel"><h3 id="profile-first-title">First generation</h3><p id="profile-first-info"></p><canvas id="profile-first" class="profile-canvas"></canvas></article><article class="profile-panel"><h3 id="profile-last-title">Last generation</h3><p id="profile-last-info"></p><canvas id="profile-last" class="profile-canvas"></canvas></article><article class="profile-panel"><h3>All generations</h3><p id="profile-all-info"></p><canvas id="profile-all" class="profile-canvas"></canvas></article></div></dialog>
+<main class="app"><aside>
+<label for="time-scope">Connections</label>
+<select id="time-scope"><option value="generation">Single generation</option><option value="all">All time · run archives</option></select>
+<label for="archive-edge-limit">All-time line limit</label>
+<input id="archive-edge-limit" type="number" min="1" step="1" value="50000">
+<p class="note">All-time lines use a deterministic bounded subset. Exact weights are retained for displayed pairs. The summary indicates truncation.</p>
+<label for="generation"><span id="step-label">Generation J</span> <output id="generation-value" class="value"></output></label>
+<input id="generation" type="range" min="0" step="1" aria-label="Generation J">
+<p id="step-note" class="note">The last recorded generation is shown initially. Positions and colour bounds stay fixed as J changes. Population snapshots may be subsampled; fitness progression can still include every executed generation.</p>
+<h2>View <output id="zoom-value" class="value">1×</output></h2>
+<button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+<button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+<button id="reset-view" type="button">Reset view</button>
+<p class="note">Scroll to zoom at the pointer; drag to pan. On the grid, use + / − to zoom, arrow keys to pan, and 0 to reset. The view stays fixed as J changes.</p>
+<label for="dot-size">Dot size <output id="dot-size-value" class="value">3 px</output></label>
+<input id="dot-size" type="range" min="1" max="9" step="0.25" value="3">
+<label for="line-size">Line thickness <output id="line-size-value" class="value">1×</output></label>
+<input id="line-size" type="range" min="0.25" max="3" step="0.25" value="1">
+<label for="hide-singletons"><input id="hide-singletons" type="checkbox" checked> Hide lines occurring only once</label>
+<label for="show-true-solutions"><input id="show-true-solutions" type="checkbox"> Show true solutions · green stars</label>
+<p id="true-solutions-info" class="note"></p>
+<p class="note">Keep pairs shared by at least two populations at J, or two run archives in All time. Each archive contains every distinct candidate recorded in that run. Selection follows visible lines.</p>
+<h2 id="colour-title">Fitness · better →</h2><div id="colour-legend" class="legend"></div><div class="legend-labels"><span id="fitness-worse"></span><span id="fitness-better"></span></div>
+<p id="direction" class="note"></p><h2>View summary</h2><div id="stats" class="stats"></div>
+<p class="note">Each dot is a distinct exact encoding. Duplicate copies contribute to its occurrence count. Grey line width grows with the number of populations (or run archives in All time) containing both candidates.</p>
+<button id="clear-selection" type="button">Clear selection</button>
+<section id="selection" hidden><h2>Selected candidate</h2><pre id="selected-encoding" class="encoding"></pre><p>Exact fitness: <strong id="selected-fitness"></strong></p><p id="selected-counts" class="note"></p></section>
+<label for="shared-embedding"><input id="shared-embedding" type="checkbox"> Use shared embedding</label>
+<h2>Projection</h2><p id="projection" class="note"></p>
+</aside><section class="stage" id="stage"><canvas id="plot" role="img" aria-label="Candidate co-occurrence in individual MDS space" tabindex="0"></canvas><div id="tooltip" class="tooltip"><div id="tooltip-encoding" class="encoding"></div><div id="tooltip-fitness"></div><div id="tooltip-counts"></div></div></section></main>
+<!--__DATA_LOADER__-->
+<script>
+"use strict";
+const DATA=__DATA__;
+const assetPromises=new Map();
+function loadAsset(key){
+ if(window.ALICE_COOCCURRENCE_ASSETS?.[key])return Promise.resolve(window.ALICE_COOCCURRENCE_ASSETS[key]);
+ if(assetPromises.has(key))return assetPromises.get(key);
+ const promise=new Promise((resolve,reject)=>{
+  const path=DATA.asset_files?.[key];if(!path){reject(new Error(`Missing asset ${key}`));return}
+  const script=document.createElement("script");script.src=path;
+  script.onload=()=>{const payload=window.ALICE_COOCCURRENCE_ASSETS?.[key];payload?resolve(payload):reject(new Error(`Invalid asset ${key}`))};
+  script.onerror=()=>reject(new Error(`Unable to load ${path}`));document.head.append(script);
+ });
+ assetPromises.set(key,promise);promise.catch(()=>assetPromises.delete(key));return promise;
+}
+function loadError(error){$("stats").textContent=error.message;console.error(error)}
+async function ensureFrame(index){const frame=frames[index];if(frame.asset)frames[index]=await loadAsset(frame.asset);return frames[index]}
+async function ensureArchive(){if(!DATA.all_time)DATA.all_time=await loadAsset(DATA.all_time_asset)}
+async function ensureEncoding(id){
+ const node=nodes[id];if(node.encoding_text!==undefined)return;
+ const payload=await loadAsset(`encodings-${Math.floor(id/DATA.detail_chunk_size)}`);
+ for(const [identifier,encoding] of payload){nodes[identifier].encoding=encoding;nodes[identifier].encoding_text=JSON.stringify(encoding)}
+}
+const $=id=>document.getElementById(id),canvas=$("plot"),ctx=canvas.getContext("2d"),stage=$("stage"),slider=$("generation"),tooltip=$("tooltip");
+const nodes=DATA.nodes,frames=DATA.generations,state={frame:frames.length-1,radius:3,line:1,selected:null,hideSingletons:!DATA.single_candidate_steps,allTime:false,edgeLimit:DATA.max_all_time_edges||50000};
+const stepLabel=({generation:"Generation",sweep:"Sweep",tabu_event:"Tabu step",sampling_call:"Sampler call"})[DATA.step_unit||"generation"]||"Step";
+$("hide-singletons").checked=state.hideSingletons;
+$("step-label").textContent=`${stepLabel} J`;
+slider.setAttribute("aria-label",`${stepLabel} J`);
+$("fitness-plot").setAttribute("aria-label",`Fitness by ${stepLabel.toLowerCase()} for every optimization run`);
+if(DATA.step_unit&&DATA.step_unit!=="generation"){
+ $("time-scope").querySelector('option[value="generation"]').textContent=`Single ${stepLabel.toLowerCase()}`;
+ $("step-note").textContent="The last recorded step is shown initially. Each snapshot contains the candidates kept for continuation. Unsaved intermediate candidates are omitted.";
+ $("profile-first-title").textContent=`First ${stepLabel.toLowerCase()}`;
+ $("profile-last-title").textContent=`Last ${stepLabel.toLowerCase()}`;
+}
+$("archive-edge-limit").value=String(state.edgeLimit);
+const alternateSpace=DATA.alternate_spaces?.sat_assignment||null;let showAlternateSpace=false;const spaceToggle=$("space-toggle");spaceToggle.hidden=!alternateSpace;
+const trueSolutions=DATA.true_solutions?.points||[];
+state.showTrueSolutions=false;
+$("show-true-solutions").checked=false;
+$("show-true-solutions").disabled=!trueSolutions.length;
+$("true-solutions-info").textContent=DATA.true_solutions?`${DATA.true_solutions.sat_assignment_count} satisfying SAT assignments, exhaustively enumerated. Each star is one deterministic minimum-energy QUBO representative projected into the existing MDS axes. Auxiliary/literal encoding degeneracy is not enumerated. Stars stay fixed across generations and have no co-occurrence edges.`:"No exhaustive solution data available for this instance.";
+slider.max=String(frames.length-1);slider.value=String(state.frame);
+const bounds=DATA.fitness_scale,low=Number(bounds.lower),high=Number(bounds.upper),isMin=DATA.minimize;
+const dominance=DATA.colour_mode==="global_dominance_count",dominanceMax=DATA.dominance_scale?.upper||0;
+$("fitness-worse").textContent=String(isMin?high:low);$("fitness-better").textContent=String(isMin?low:high);
+$("direction").textContent=`${isMin?"Minimisation: lower":"Maximisation: higher"} fitness is better. Blue → red follows improvement. Colours use ${bounds.source==="shared_study_bounds"?"shared study bounds":"all generations of this experiment"}.`;
+if(dominance){$("colour-title").textContent="Dominating individuals";$("colour-legend").style.background="linear-gradient(90deg,#ff3b30,#7b3d83,#102a6b)";$("fitness-worse").textContent="0";$("fitness-better").textContent=String(dominanceMax);$("direction").textContent=`Global across all generations and runs of this algorithm and setting: ${DATA.dominance_scale.total_individual_occurrences.toLocaleString()} individual occurrences, including repeated encodings. Strict Pareto dominance respects each objective’s direction (${DATA.objectives_minimize.map(v=>v?"min":"max").join(", ")}). Zero dominators is bright red; increasing counts move toward deep blue. Each candidate’s colour stays fixed as J changes.`}
+$("projection").textContent=`${DATA.layout.method==="classical_mds"?"Exact classical MDS":"Landmark classical MDS"} of ${nodes.length.toLocaleString()} distinct individuals across all generations; ${DATA.layout.landmark_count} landmarks. Individual distance: ${DATA.layout.individual_distance.replaceAll("_"," ")}. Neighbours in 2D can be distorted by projection.`;
+let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+for(const node of nodes){minX=Math.min(minX,node.x);maxX=Math.max(maxX,node.x);minY=Math.min(minY,node.y);maxY=Math.max(maxY,node.y)}
+const view={zoom:1,x:(minX+maxX)/2,y:(minY+maxY)/2};
+let drag=null,suppressClick=false;
+canvas.style.touchAction="none";canvas.style.cursor="grab";
+let width=1,height=1,positions=new Map(),active=new Map(),connected=new Set(),visibleEdges=[],pending=false;
+function visibleBounds(){return sharedActive()?DATA.shared_embedding.bounds:showAlternateSpace?alternateSpace.bounds:{min_x:minX,max_x:maxX,min_y:minY,max_y:maxY}}
+function candidateCoordinate(node){return node.id!==undefined&&sharedActive()?sharedCoordinates.candidate_coordinates[node.id]:showAlternateSpace&&node.id!==undefined?alternateSpace.candidate_coordinates[node.id]:[node.x,node.y]}
+function solutionCoordinate(solution,index){return sharedActive()?sharedCoordinates.satisfying_coordinates[index]:showAlternateSpace?alternateSpace.satisfying_coordinates[index]:[solution.x,solution.y]}
+function geometry(){const left=65,right=25,top=30,bottom=55,b=visibleBounds(),w=Math.max(1,width-left-right),h=Math.max(1,height-top-bottom),spanX=Math.max(b.max_x-b.min_x,.01),spanY=Math.max(b.max_y-b.min_y,.01),scale=Math.min(w/(spanX*1.12),h/(spanY*1.12))*view.zoom;return {left,top,w,h,scale}}
+function insidePlot(x,y){const g=geometry();return x>=g.left&&x<=g.left+g.w&&y>=g.top&&y<=g.top+g.h}
+function zoomAt(factor,x,y){const g=geometry(),next=Math.max(.5,Math.min(64,view.zoom*factor)),ratio=next/view.zoom,dx=x-g.left-g.w/2,dy=y-g.top-g.h/2;view.x+=dx/g.scale*(1-1/ratio);view.y-=dy/g.scale*(1-1/ratio);view.zoom=next;tooltip.style.display="none";schedule()}
+function zoomCentre(factor){const g=geometry();zoomAt(factor,g.left+g.w/2,g.top+g.h/2)}
+function resetView(){const b=visibleBounds();view.zoom=1;view.x=(b.min_x+b.max_x)/2;view.y=(b.min_y+b.max_y)/2;tooltip.style.display="none";schedule()}
+function normalizedFitness(fitness){return high>low?Math.max(0,Math.min(1,isMin?(high-fitness)/(high-low):(fitness-low)/(high-low))):.5}
+function colour(t){const stops=[[16,42,107],[123,61,131],[255,59,48]],p=t*2,i=Math.min(1,Math.floor(p)),f=p-i;return `rgb(${stops[i].map((v,k)=>Math.round(v*(1-f)+stops[i+1][k]*f)).join(",")})`}
+// Group identical run memberships to avoid materializing millions of archive pairs.
+let archiveFrame=null;
+function allTimeFrame(){
+ if(archiveFrame)return archiveFrame;
+ const archive=DATA.all_time,memberships=new Map(archive.nodes.map(([id])=>[id,[]]));
+ archive.run_candidates.forEach((ids,run)=>{for(const id of ids)memberships.get(id).push(run)});
+ const grouped=new Map();
+ for(const [id,runs] of memberships){const key=runs.join(",");if(!grouped.has(key))grouped.set(key,{ids:[],runs:new Set(runs)});grouped.get(key).ids.push(id)}
+ const groups=[...grouped.values()].sort((a,b)=>b.runs.size-a.runs.size||a.ids[0]-b.ids[0]);
+ archiveFrame={...archive,groups,edgeCache:new Map()};return archiveFrame;
+}
+function archiveEdges(frame,minimum){
+ const key=`${minimum}:${state.edgeLimit}`;
+ if(frame.edgeCache.has(key))return frame.edgeCache.get(key);
+ const groups=frame.groups.filter(group=>group.runs.size>=minimum),edges=[];
+ let checks=0;const checkLimit=Math.max(10000,state.edgeLimit*20);
+ outer:for(let i=0;i<groups.length;i++)for(let j=i;j<groups.length;j++){
+  if(++checks>checkLimit){edges.truncated=true;break outer}
+  const a=groups[i],b=groups[j];if(i===j&&a.ids.length<2)continue;
+  let weight=0;for(const run of a.runs)if(b.runs.has(run))weight++;
+  if(weight<minimum)continue;
+  for(let x=0;x<a.ids.length;x++)for(let y=i===j?x+1:0;y<b.ids.length;y++){
+   if(edges.length===state.edgeLimit){edges.truncated=true;break outer}
+   edges.push([a.ids[x],b.ids[y],weight]);
+  }
+ }
+ // Keep at most the current threshold/limit combinations, never all prior limits.
+ if(frame.edgeCache.size>=4)frame.edgeCache.clear();frame.edgeCache.set(key,edges);return edges;
+}
+function currentFrame(){return state.allTime?allTimeFrame():frames[state.frame]}
+function rebuild(){const frame=currentFrame();active=new Map(frame.nodes.map(([id,count,populations])=>[id,{count,populations}]));visibleEdges=state.allTime?archiveEdges(frame,state.hideSingletons?2:1):state.hideSingletons?frame.edges.filter(([, ,weight])=>weight>1):frame.edges;if(!active.has(state.selected))state.selected=null;connected=new Set();if(state.selected!==null){connected.add(state.selected);for(const [a,b] of visibleEdges){if(a===state.selected)connected.add(b);if(b===state.selected)connected.add(a)}}}
+function focused(id){return state.selected===null||connected.has(id)}
+function detail(id){const node=nodes[id],counts=active.get(id);if(node.encoding_text===undefined)ensureEncoding(id).then(()=>{if(state.selected===id)updateDetails();if(tooltip.dataset.candidate===String(id))$("tooltip-encoding").textContent=node.encoding_text}).catch(loadError);return {encoding:node.encoding_text??"Loading encoding…",fitness:`Exact fitness: ${node.fitness_text}`,counts:`${counts.count} individual occurrence${counts.count===1?"":"s"} in ${counts.populations} ${state.allTime?"run archive":"population"}${counts.populations===1?"":"s"} ${state.allTime?"across all recorded generations":`at J=${frames[state.frame].iteration}`}${dominance?`; global dominating individuals: ${node.dominance_count}`:""}`}}
+function updateDetails(){const selected=state.selected!==null;$("selection").hidden=!selected;if(selected){const info=detail(state.selected);$("selected-encoding").textContent=info.encoding;$("selected-fitness").textContent=nodes[state.selected].fitness_text;$("selected-counts").textContent=info.counts}}
+function draw(){pending=false;rebuild();const frame=currentFrame();$("generation-value").textContent=state.allTime?"All time":String(frame.iteration);slider.setAttribute("aria-valuetext",state.allTime?"All time":`Generation ${frame.iteration}`);$("stats").textContent=`${active.size} distinct candidates · ${frame.nodes.reduce((sum,row)=>sum+row[1],0)} occurrences · ${frame.runs.length}/${DATA.completed_runs} runs · ${visibleEdges.length}${state.allTime?"":"/"+frame.edges.length} co-occurring pairs shown${visibleEdges.truncated?" · truncated (line or search limit)":""}`;updateDetails();
+ctx.clearRect(0,0,width,height);const {left,top,w,h,scale}=geometry(),cx=view.x,cy=view.y;$("zoom-value").textContent=`${Number(view.zoom.toFixed(2))}×`;
+function project(node){const point=candidateCoordinate(node);return {x:left+w/2+(point[0]-cx)*scale,y:top+h/2-(point[1]-cy)*scale}}
+positions=new Map([...active.keys()].map(id=>[id,project(nodes[id])]));ctx.globalAlpha=1;ctx.font="11px system-ui";ctx.textBaseline="middle";
+for(let i=0;i<=6;i++){const x=left+w*i/6,y=top+h*i/6;ctx.strokeStyle="#e0e8f0";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+h);ctx.moveTo(left,y);ctx.lineTo(left+w,y);ctx.stroke();ctx.fillStyle="#617589";ctx.textAlign="center";ctx.fillText((cx+(x-left-w/2)/scale).toPrecision(3),x,top+h+18);ctx.textAlign="right";ctx.fillText((cy-(y-top-h/2)/scale).toPrecision(3),left-9,y)}
+ctx.fillStyle="#38506b";ctx.textAlign="center";ctx.font="12px system-ui";ctx.fillText("MDS dimension 1",left+w/2,height-10);ctx.save();ctx.translate(15,top+h/2);ctx.rotate(-Math.PI/2);ctx.fillText("MDS dimension 2",0,0);ctx.restore();
+ctx.save();ctx.beginPath();ctx.rect(left,top,w,h);ctx.clip();
+for(const [a,b,weight] of visibleEdges){const p=positions.get(a),q=positions.get(b);ctx.globalAlpha=focused(a)&&focused(b)?.38:.035;ctx.strokeStyle="#78828d";ctx.lineWidth=state.line*(.35+.65*Math.sqrt(weight));ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
+const ordered=[...active.keys()].sort((a,b)=>Number(focused(a))-Number(focused(b)));
+for(const id of ordered){const node=nodes[id],p=positions.get(id);ctx.globalAlpha=focused(id)?.58:.055;ctx.fillStyle=colour(dominance?(dominanceMax>0?1-node.dominance_count/dominanceMax:1):normalizedFitness(node.fitness));ctx.beginPath();ctx.arc(p.x,p.y,state.radius,0,2*Math.PI);ctx.fill();if(id===state.selected){ctx.globalAlpha=1;ctx.strokeStyle="#15283e";ctx.lineWidth=2;ctx.stroke()}}
+if(state.showTrueSolutions){ctx.globalAlpha=1;ctx.fillStyle="#16a34a";ctx.strokeStyle="#075e2b";ctx.lineWidth=.7;for(let i=0;i<trueSolutions.length;i++){const point=solutionCoordinate(trueSolutions[i],i),p=project({x:point[0],y:point[1]});ctx.beginPath();for(let j=0;j<10;j++){const angle=-Math.PI/2+j*Math.PI/5,r=j%2?2:5,x=p.x+r*Math.cos(angle),y=p.y+r*Math.sin(angle);if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath();ctx.fill();ctx.stroke()}}
+ctx.restore();ctx.globalAlpha=1;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(draw)}}
+function resize(){const r=stage.getBoundingClientRect(),dpr=window.devicePixelRatio||1;width=Math.max(1,r.width);height=Math.max(1,r.height);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);schedule()}
+const profileModes=[{key:"first",canvas:"profile-first",title:"First generation"},{key:"last",canvas:"profile-last",title:"Last generation"},{key:"all",canvas:"profile-all",title:"All generations"}];
+function profileSpec(mode){const frame=mode==="all"?allTimeFrame():frames[mode==="first"?0:frames.length-1],all=mode==="all",minimum=state.hideSingletons?2:1,edges=all?archiveEdges(frame,minimum):(state.hideSingletons?frame.edges.filter(([, ,weight])=>weight>=minimum):frame.edges);return {frame,all,edges,nodes:frame.nodes,occurrences:frame.nodes.reduce((sum,row)=>sum+row[1],0),runs:frame.runs.length,title:all?"All generations":`${mode==="first"?"First":"Last"} generation · J=${frame.iteration}`}}
+function profileTransform(plotWidth,plotHeight){const b=visibleBounds(),spanX=Math.max(b.max_x-b.min_x,.01),spanY=Math.max(b.max_y-b.min_y,.01),scale=Math.min(plotWidth/(spanX*1.12),plotHeight/(spanY*1.12))*view.zoom;return {scale,x0:(b.min_x+b.max_x)/2,y0:(b.min_y+b.max_y)/2}}
+function profilePoint(node,g,left,top,plotWidth,plotHeight){const point=candidateCoordinate(node);return {x:left+plotWidth/2+(point[0]-g.x0)*g.scale,y:top+plotHeight/2-(point[1]-g.y0)*g.scale}}
+function profileStar(ctx,x,y){ctx.beginPath();for(let i=0;i<10;i++){const angle=-Math.PI/2+i*Math.PI/5,r=i%2?2.2:5.2,px=x+r*Math.cos(angle),py=y+r*Math.sin(angle);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.closePath();ctx.fill();ctx.stroke()}
+function drawProfileCanvas(canvas,mode){const spec=profileSpec(mode),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1,w=Math.max(1,rect.width),h=Math.max(1,rect.height);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const c=canvas.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle="#fafcfe";c.fillRect(0,0,w,h);c.fillStyle="#243c55";c.font="600 13px system-ui";c.textAlign="left";c.fillText(spec.title,12,18);c.font="11px system-ui";c.fillStyle="#607388";c.fillText(`${spec.nodes.length.toLocaleString()} candidates · ${spec.occurrences.toLocaleString()} occurrences · ${spec.runs}/${DATA.completed_runs} runs${displayedTrueSolutions().length?` · ${displayedTrueSolutions().length} green optima`:""}`,12,35);const left=38,top=48,pw=Math.max(1,w-left-12),ph=Math.max(1,h-top-22),g=profileTransform(pw,ph);c.save();c.beginPath();c.rect(left,top,pw,ph);c.clip();c.strokeStyle="#e1e8ef";c.lineWidth=1;for(let i=0;i<=5;i++){const x=left+pw*i/5,y=top+ph*i/5;c.beginPath();c.moveTo(x,top);c.lineTo(x,top+ph);c.moveTo(left,y);c.lineTo(left+pw,y);c.stroke()}c.globalAlpha=.38;c.strokeStyle="#78828d";for(const [a,b,weight] of spec.edges){const p=profilePoint(nodes[a],g,left,top,pw,ph),q=profilePoint(nodes[b],g,left,top,pw,ph);c.globalAlpha=.12+.26*Math.sqrt(Math.max(1,weight));c.lineWidth=state.line*(.35+.65*Math.sqrt(weight));c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x,q.y);c.stroke()}c.globalAlpha=.62;for(const [id] of spec.nodes){const node=nodes[id],p=profilePoint(node,g,left,top,pw,ph);c.fillStyle=colour(dominance?(dominanceMax>0?1-node.dominance_count/dominanceMax:1):normalizedFitness(node.fitness));c.beginPath();c.arc(p.x,p.y,state.radius,0,2*Math.PI);c.fill()}if(displayedTrueSolutions().length){c.globalAlpha=1;c.fillStyle="#16a34a";c.strokeStyle="#075e2b";c.lineWidth=.8;for(let i=0;i<displayedTrueSolutions().length;i++){const point=solutionCoordinate(trueSolutions[i],i),p=profilePoint({x:point[0],y:point[1]},g,left,top,pw,ph);profileStar(c,p.x,p.y)}}c.restore();c.globalAlpha=1;const info=$("profile-"+mode+"-info");if(info)info.textContent=`${spec.edges.length.toLocaleString()} co-occurring pairs shown${spec.edges.truncated?" · truncated (line or search limit)":""}${state.hideSingletons?" · singletons hidden":""}${displayedTrueSolutions().length?` · ${displayedTrueSolutions().length} satisfying assignments shown as green stars`:""}`}
+// Fitness histories retain each run's actual populations, including duplicates.
+const fitnessDialog = $("fitness-dialog");
+const fitnessCanvas = $("fitness-plot");
+const fitnessTooltip = $("fitness-tooltip");
+let fitnessRuns = DATA.fitness_progression?.runs || [];
+const fitnessState = {objective: 0, selected: null, hovered: null};
+const fitnessSeriesCache = new Map();
+let fitnessProjected = [], fitnessDots = [], fitnessRedrawPending = false;
+
+$("fitness-open").disabled = fitnessRuns.length === 0 && !DATA.fitness_asset;
+if (!fitnessRuns.length && !DATA.fitness_asset) $("fitness-open").title = "Per-run population histories are unavailable in this saved view.";
+function populateFitnessRuns() {
+    for (const [index, run] of fitnessRuns.entries()) {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = `Run ${index + 1} · ${run.id}`;
+        $("fitness-run").append(option);
+    }
+}
+populateFitnessRuns();
+const fitnessObjectiveCount = DATA.objective_count || 1;
+$("fitness-objective-label").hidden = fitnessObjectiveCount === 1;
+for (let index = 0; index < fitnessObjectiveCount; index++) {
+    const option = document.createElement("option");
+    option.value = String(index);
+    const minimize = DATA.objectives_minimize?.[index] ?? DATA.minimize;
+    option.textContent = `Objective ${index + 1} · ${minimize ? "minimize" : "maximize"}`;
+    $("fitness-objective").append(option);
+}
+
+function fitnessValue(value) {
+    return Array.isArray(value) ? value[fitnessState.objective] : value;
+}
+
+function fitnessSeries() {
+    if (fitnessSeriesCache.has(fitnessState.objective)) return fitnessSeriesCache.get(fitnessState.objective);
+    const minimize = DATA.objectives_minimize?.[fitnessState.objective] ?? DATA.minimize;
+    const series = fitnessRuns.map((run, runIndex) => ({
+        run, runIndex,
+        points: run.steps.filter(step => step[2].length).map(([generation, evaluations, population]) => {
+            let best = fitnessValue(population[0]);
+            for (const value of population) {
+                const fitness = fitnessValue(value);
+                if (minimize ? fitness < best : fitness > best) best = fitness;
+            }
+            return {generation, evaluations, population, fitness: best};
+        }),
+    }));
+    fitnessSeriesCache.set(fitnessState.objective, series);
+    return series;
+}
+
+function fitnessColour(runIndex) {
+    return `hsl(${(runIndex * 137.508) % 360} 58% 43%)`;
+}
+
+function fitnessTick(value) {
+    const magnitude = Math.abs(value);
+    return magnitude !== 0 && (magnitude >= 1e6 || magnitude < 0.001)
+        ? value.toExponential(2) : Number(value.toPrecision(6)).toLocaleString();
+}
+
+function drawFitness() {
+    fitnessRedrawPending = false;
+    if (!fitnessDialog.open) return;
+    const context = fitnessCanvas.getContext("2d");
+    const rect = fitnessCanvas.getBoundingClientRect();
+    const width = Math.max(1, rect.width), height = Math.max(1, rect.height);
+    const dpr = window.devicePixelRatio || 1;
+    fitnessCanvas.width = Math.round(width * dpr);
+    fitnessCanvas.height = Math.round(height * dpr);
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    context.fillStyle = "#fafcfe";
+    context.fillRect(0, 0, width, height);
+    const series = fitnessSeries();
+    let minGeneration = Infinity, maxGeneration = -Infinity, minFitness = Infinity, maxFitness = -Infinity;
+    for (const run of series) {
+        for (const point of run.points) {
+            minGeneration = Math.min(minGeneration, point.generation);
+            maxGeneration = Math.max(maxGeneration, point.generation);
+            minFitness = Math.min(minFitness, point.fitness);
+            maxFitness = Math.max(maxFitness, point.fitness);
+            if (run.runIndex === fitnessState.selected) {
+                for (const value of point.population) {
+                    minFitness = Math.min(minFitness, fitnessValue(value));
+                    maxFitness = Math.max(maxFitness, fitnessValue(value));
+                }
+            }
+        }
+    }
+    fitnessProjected = [];
+    fitnessDots = [];
+    if (!Number.isFinite(minGeneration)) {
+        $("fitness-status").textContent = "No recorded populations are available.";
+        return;
+    }
+    const padding = (maxFitness - minFitness) * 0.06 || Math.max(1, Math.abs(minFitness) * 0.05);
+    minFitness -= padding;
+    maxFitness += padding;
+    const left = Math.min(100, Math.max(75, width * 0.11)), top = 22;
+    const plotWidth = Math.max(1, width - left - 24), plotHeight = Math.max(1, height - top - 60);
+    const generationSpan = maxGeneration - minGeneration;
+    const x = value => left + (generationSpan ? (value - minGeneration) / generationSpan : 0.5) * plotWidth;
+    const y = value => top + (maxFitness - value) / (maxFitness - minFitness) * plotHeight;
+    context.font = "11px system-ui";
+    context.strokeStyle = "#dce5ee";
+    context.fillStyle = "#536b80";
+    context.lineWidth = 1;
+    const generations = new Set(Array.from({length: 6}, (_, index) => Math.round(minGeneration + generationSpan * index / 5)));
+    context.textAlign = "center";
+    context.textBaseline = "top";
+    for (const generation of generations) {
+        const position = x(generation);
+        context.beginPath();
+        context.moveTo(position, top);
+        context.lineTo(position, top + plotHeight);
+        context.stroke();
+        context.fillText(String(generation), position, top + plotHeight + 10);
+    }
+    context.textAlign = "right";
+    context.textBaseline = "middle";
+    for (let index = 0; index <= 5; index++) {
+        const value = minFitness + (maxFitness - minFitness) * index / 5;
+        const position = y(value);
+        context.beginPath();
+        context.moveTo(left, position);
+        context.lineTo(left + plotWidth, position);
+        context.stroke();
+        context.fillText(fitnessTick(value), left - 9, position);
+    }
+    context.textAlign = "center";
+    context.fillText(stepLabel, left + plotWidth / 2, height - 14);
+    context.save();
+    context.translate(16, top + plotHeight / 2);
+    context.rotate(-Math.PI / 2);
+    context.fillText(fitnessObjectiveCount > 1 ? `Objective ${fitnessState.objective + 1} fitness` : "Fitness", 0, 0);
+    context.restore();
+    context.save();
+    context.beginPath();
+    context.rect(left - 3, top - 3, plotWidth + 6, plotHeight + 6);
+    context.clip();
+    for (const run of series) {
+        const points = run.points.map(point => ({...point, x: x(point.generation), y: y(point.fitness)}));
+        fitnessProjected.push({...run, points});
+        if (run.runIndex === fitnessState.selected) {
+            context.globalAlpha = 0.48;
+            context.fillStyle = fitnessColour(run.runIndex);
+            for (const point of points) {
+                point.population.forEach((value, individualIndex) => {
+                    const dot = {runIndex: run.runIndex, point, individualIndex,
+                                 fitness: fitnessValue(value), x: point.x, y: y(fitnessValue(value))};
+                    fitnessDots.push(dot);
+                    context.beginPath();
+                    context.arc(dot.x, dot.y, 1.8, 0, 2 * Math.PI);
+                    context.fill();
+                });
+            }
+        }
+    }
+    // Draw focused lines last to keep them visible among overlapping trajectories.
+    const ordered = [...fitnessProjected].sort((a, b) =>
+        Number(a.runIndex === fitnessState.selected || a.runIndex === fitnessState.hovered) -
+        Number(b.runIndex === fitnessState.selected || b.runIndex === fitnessState.hovered));
+    for (const run of ordered) {
+        const focused = run.runIndex === fitnessState.selected || run.runIndex === fitnessState.hovered;
+        context.strokeStyle = fitnessColour(run.runIndex);
+        context.fillStyle = fitnessColour(run.runIndex);
+        context.lineWidth = focused ? 2.5 : 1.1;
+        context.globalAlpha = focused ? 1 : fitnessState.selected === null ? 0.5 : 0.16;
+        context.beginPath();
+        run.points.forEach((point, index) => index ? context.lineTo(point.x, point.y) : context.moveTo(point.x, point.y));
+        context.stroke();
+        if (run.points.length === 1) {
+            context.beginPath();
+            context.arc(run.points[0].x, run.points[0].y, 2.5, 0, 2 * Math.PI);
+            context.fill();
+        }
+    }
+    context.restore();
+    context.globalAlpha = 1;
+    const selected = fitnessState.selected;
+    const direction = (DATA.objectives_minimize?.[fitnessState.objective] ?? DATA.minimize) ? "lower" : "higher";
+    $("fitness-status").textContent = `${series.length} runs · ${stepLabel.toLowerCase()}s ${minGeneration}–${maxGeneration} · ${direction} fitness is better` +
+        (selected === null ? "" : ` · Run ${selected + 1}: ${fitnessDots.length.toLocaleString()} individual fitness observations`);
+}
+
+function scheduleFitness() {
+    if (!fitnessRedrawPending) {
+        fitnessRedrawPending = true;
+        requestAnimationFrame(drawFitness);
+    }
+}
+
+function fitnessHit(event) {
+    const rect = fitnessCanvas.getBoundingClientRect();
+    const x = event.clientX - rect.left, y = event.clientY - rect.top;
+    let closest = null, distance = 36;
+    for (const dot of fitnessDots) {
+        const squared = (x - dot.x) ** 2 + (y - dot.y) ** 2;
+        if (squared < distance) {
+            distance = squared;
+            closest = {...dot, kind: "individual"};
+        }
+    }
+    if (closest) return closest;
+    distance = 49;
+    for (const run of fitnessProjected) {
+        for (let index = 0; index < run.points.length; index++) {
+            const a = run.points[index], b = run.points[index + 1] || a;
+            const dx = b.x - a.x, dy = b.y - a.y;
+            const length = dx * dx + dy * dy;
+            const ratio = length ? Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / length)) : 0;
+            const squared = (x - a.x - ratio * dx) ** 2 + (y - a.y - ratio * dy) ** 2;
+            if (squared < distance) {
+                distance = squared;
+                closest = {kind: "line", runIndex: run.runIndex, point: ratio < 0.5 ? a : b};
+            }
+        }
+    }
+    return closest;
+}
+
+function selectFitnessRun(index) {
+    fitnessState.selected = index;
+    $("fitness-run").value = index === null ? "" : String(index);
+    fitnessTooltip.style.display = "none";
+    scheduleFitness();
+}
+
+$("fitness-open").addEventListener("click", async () => {
+    try {
+        if (!DATA.fitness_progression && DATA.fitness_asset) {
+            $("fitness-open").disabled = true;
+            DATA.fitness_progression = await loadAsset(DATA.fitness_asset);
+            fitnessRuns = DATA.fitness_progression.runs || [];
+            populateFitnessRuns();
+        }
+        fitnessDialog.showModal();
+        scheduleFitness();
+    } catch (error) { loadError(error); }
+    finally { $("fitness-open").disabled = false; }
+});
+$("fitness-close").addEventListener("click", () => fitnessDialog.close());
+$("fitness-clear").addEventListener("click", () => selectFitnessRun(null));
+$("fitness-run").addEventListener("change", event => selectFitnessRun(event.target.value === "" ? null : Number(event.target.value)));
+$("fitness-objective").addEventListener("change", event => {
+    fitnessState.objective = Number(event.target.value);
+    fitnessTooltip.style.display = "none";
+    scheduleFitness();
+});
+fitnessDialog.addEventListener("click", event => {
+    if (event.target === fitnessDialog) fitnessDialog.close();
+});
+fitnessCanvas.addEventListener("pointermove", event => {
+    const hit = fitnessHit(event);
+    fitnessCanvas.style.cursor = hit ? "pointer" : "default";
+    const hovered = hit?.runIndex ?? null;
+    if (fitnessState.hovered !== hovered) {
+        fitnessState.hovered = hovered;
+        scheduleFitness();
+    }
+    if (!hit) {
+        fitnessTooltip.style.display = "none";
+        return;
+    }
+    const run = fitnessRuns[hit.runIndex], point = hit.point;
+    const description = hit.kind === "individual"
+        ? `Individual ${hit.individualIndex + 1}/${point.population.length}\nFitness ${hit.fitness}`
+        : `Best current fitness ${point.fitness}\nPopulation ${point.population.length}`;
+    fitnessTooltip.textContent = `Run ${hit.runIndex + 1} · ${run.id}` +
+        (run.seed === null || run.seed === undefined ? "" : `\nSeed ${run.seed}`) +
+        `\n${stepLabel} ${point.generation}\n${description}` +
+        (point.evaluations === null || point.evaluations === undefined ? "" : `\nEvaluations ${point.evaluations}`);
+    fitnessTooltip.style.display = "block";
+    const rect = $("fitness-stage").getBoundingClientRect();
+    fitnessTooltip.style.left = `${Math.max(8, Math.min(event.clientX - rect.left + 14, rect.width - fitnessTooltip.offsetWidth - 8))}px`;
+    fitnessTooltip.style.top = `${Math.max(8, Math.min(event.clientY - rect.top + 14, rect.height - fitnessTooltip.offsetHeight - 8))}px`;
+});
+fitnessCanvas.addEventListener("pointerleave", () => {
+    fitnessTooltip.style.display = "none";
+    fitnessState.hovered = null;
+    scheduleFitness();
+});
+fitnessCanvas.addEventListener("click", event => {
+    const hit = fitnessHit(event);
+    if (hit) selectFitnessRun(hit.runIndex);
+});
+window.addEventListener("resize", () => {
+    if (fitnessDialog.open) scheduleFitness();
+});
+// End fitness progression.
+
+function drawProfile(){for(const item of profileModes)drawProfileCanvas($(item.canvas),item.key)}
+function profileCanvasList(){return profileModes.map(item=>$(item.canvas))}
+function downloadFile(name,blob){const url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function saveProfilePng(){drawProfile();const panels=profileCanvasList(),gap=18,output=document.createElement("canvas");output.width=panels.reduce((sum,panel)=>sum+panel.width,0)+gap*(panels.length+1);output.height=Math.max(...panels.map(panel=>panel.height))+gap*2;const c=output.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,output.width,output.height);let x=gap;for(const panel of panels){c.drawImage(panel,x,gap);x+=panel.width+gap}output.toBlob(blob=>{if(blob)downloadFile("candidate-cooccurrence-profile.png",blob)},"image/png")}
+function xmlText(value){return String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")}
+function svgStar(x,y){const points=[];for(let i=0;i<10;i++){const angle=-Math.PI/2+i*Math.PI/5,r=i%2?2.2:5.2;points.push(`${(x+r*Math.cos(angle)).toFixed(2)},${(y+r*Math.sin(angle)).toFixed(2)}`)}return `<polygon points="${points.join(" ")}" fill="#16a34a" stroke="#075e2b" stroke-width=".8"/>`}
+function profileSvg(){const panelW=620,panelH=480,gap=12,left=40,top=48,pw=panelW-left-14,ph=panelH-top-22,parts=[`<svg xmlns="http://www.w3.org/2000/svg" width="${panelW*3+gap*4}" height="${panelH+gap*2}" viewBox="0 0 ${panelW*3+gap*4} ${panelH+gap*2}"><rect width="100%" height="100%" fill="#f4f7fa"/>`];for(let panelIndex=0;panelIndex<profileModes.length;panelIndex++){const item=profileModes[panelIndex],spec=profileSpec(item.key),x0=gap+panelIndex*(panelW+gap),g=profileTransform(pw,ph),clip=`plot-clip-${panelIndex}`;parts.push(`<g transform="translate(${x0} ${gap})"><rect width="${panelW}" height="${panelH}" rx="7" fill="#fff" stroke="#d4dee7"/><text x="12" y="19" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#243c55">${xmlText(spec.title)}</text><text x="12" y="36" font-family="system-ui,sans-serif" font-size="11" fill="#607388">${spec.nodes.length.toLocaleString()} candidates · ${spec.occurrences.toLocaleString()} occurrences · ${spec.runs}/${DATA.completed_runs} runs${displayedTrueSolutions().length?` · ${displayedTrueSolutions().length} green optima`:""}</text><defs><clipPath id="${clip}"><rect x="${left}" y="${top}" width="${pw}" height="${ph}"/></clipPath></defs><g stroke="#e1e8ef" stroke-width="1">`);for(let i=0;i<=5;i++){const x=left+pw*i/5,y=top+ph*i/5;parts.push(`<path d="M${x} ${top}V${top+ph} M${left} ${y}H${left+pw}"/>`)}parts.push(`</g><g clip-path="url(#${clip})" fill="none" stroke="#78828d">`);for(const [a,b,weight] of spec.edges){const p=profilePoint(nodes[a],g,left,top,pw,ph),q=profilePoint(nodes[b],g,left,top,pw,ph),opacity=.12+.26*Math.sqrt(Math.max(1,weight)),stroke=state.line*(.35+.65*Math.sqrt(weight));parts.push(`<path d="M${p.x.toFixed(2)} ${p.y.toFixed(2)}L${q.x.toFixed(2)} ${q.y.toFixed(2)}" stroke-opacity="${opacity.toFixed(3)}" stroke-width="${stroke.toFixed(2)}"/>`)}parts.push(`</g><g clip-path="url(#${clip})">`);for(const [id] of spec.nodes){const node=nodes[id],p=profilePoint(node,g,left,top,pw,ph),fill=colour(dominance?(dominanceMax>0?1-node.dominance_count/dominanceMax:1):normalizedFitness(node.fitness));parts.push(`<circle cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="${state.radius}" fill="${fill}" fill-opacity=".62"/>`)}if(displayedTrueSolutions().length)for(let i=0;i<displayedTrueSolutions().length;i++){const point=solutionCoordinate(trueSolutions[i],i),p=profilePoint({x:point[0],y:point[1]},g,left,top,pw,ph);parts.push(svgStar(p.x,p.y))}parts.push(`</g><text x="${left}" y="${panelH-8}" font-family="system-ui,sans-serif" font-size="10" fill="#607388">${spec.edges.length.toLocaleString()} co-occurring pairs${spec.edges.truncated?" · truncated (line or search limit)":""}${state.hideSingletons?" · singletons hidden":""}</text></g>`)}parts.push("</svg>");return parts.join("")}
+function saveProfileSvg(){downloadFile("candidate-cooccurrence-profile.svg",new Blob([profileSvg()],{type:"image/svg+xml;charset=utf-8"}))}
+const profileDialog=$("profile-dialog");spaceToggle.addEventListener("click",()=>{showAlternateSpace=!showAlternateSpace;spaceToggle.setAttribute("aria-pressed",String(showAlternateSpace));spaceToggle.textContent=showAlternateSpace?"Show algorithm solution space":"Show pre-transform SAT space";state.selected=null;tooltip.style.display="none";resetView();$("projection").textContent=showAlternateSpace?`${alternateSpace.description}; landmark classical MDS fitted only to tried candidates. Satisfying assignments, when available, are projected afterward.`:`${DATA.layout.method==="classical_mds"?"Exact classical MDS":"Landmark classical MDS"} of ${nodes.length.toLocaleString()} distinct individuals; individual distance: ${DATA.layout.individual_distance.replaceAll("_"," ")}.`});$("save-profile").addEventListener("click",async()=>{try{$("save-profile").disabled=true;await Promise.all([ensureFrame(0),ensureFrame(frames.length-1),ensureArchive()]);profileDialog.showModal();requestAnimationFrame(drawProfile)}catch(error){loadError(error)}finally{$("save-profile").disabled=false}});$("profile-close").addEventListener("click",()=>profileDialog.close());$("profile-png").addEventListener("click",saveProfilePng);$("profile-svg").addEventListener("click",saveProfileSvg);profileDialog.addEventListener("click",event=>{if(event.target===profileDialog)profileDialog.close()});window.addEventListener("resize",()=>{if(profileDialog.open)drawProfile()});
+function hit(event){const r=canvas.getBoundingClientRect(),x=event.clientX-r.left,y=event.clientY-r.top;if(!insidePlot(x,y))return null;let found=null,distance=(state.radius+5)**2;for(const [id,p] of positions){if(!insidePlot(p.x,p.y))continue;const d=(x-p.x)**2+(y-p.y)**2;if(d<distance){distance=d;found=id}}return found}
+canvas.addEventListener("wheel",event=>{const r=canvas.getBoundingClientRect(),x=event.clientX-r.left,y=event.clientY-r.top;if(!insidePlot(x,y))return;event.preventDefault();const pixels=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?height:1);zoomAt(Math.exp(-Math.max(-600,Math.min(600,pixels))*.002),x,y)},{passive:false});
+canvas.addEventListener("pointerdown",event=>{if(event.button!==0)return;const r=canvas.getBoundingClientRect();if(!insidePlot(event.clientX-r.left,event.clientY-r.top))return;suppressClick=false;drag={id:event.pointerId,x:event.clientX,y:event.clientY,lastX:event.clientX,lastY:event.clientY,moved:false};canvas.setPointerCapture(event.pointerId);tooltip.style.display="none"});
+canvas.addEventListener("pointermove",event=>{if(drag&&event.pointerId===drag.id){if(!drag.moved&&Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<4)return;const g=geometry();view.x-=(event.clientX-drag.lastX)/g.scale;view.y+=(event.clientY-drag.lastY)/g.scale;drag.lastX=event.clientX;drag.lastY=event.clientY;drag.moved=true;suppressClick=true;canvas.style.cursor="grabbing";tooltip.style.display="none";schedule();return}const id=hit(event);canvas.style.cursor=id===null?"grab":"pointer";if(id===null){tooltip.style.display="none";return}tooltip.dataset.candidate=String(id);const info=detail(id);$("tooltip-encoding").textContent=info.encoding;$("tooltip-fitness").textContent=info.fitness;$("tooltip-counts").textContent=info.counts;tooltip.style.display="block";const r=stage.getBoundingClientRect();tooltip.style.left=`${Math.max(8,Math.min(event.clientX-r.left+14,width-tooltip.offsetWidth-8))}px`;tooltip.style.top=`${Math.max(8,Math.min(event.clientY-r.top+14,height-tooltip.offsetHeight-8))}px`});
+function endDrag(event){if(drag&&event.pointerId===drag.id){drag=null;if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);canvas.style.cursor="grab"}}
+canvas.addEventListener("pointerup",endDrag);canvas.addEventListener("pointercancel",event=>{endDrag(event);suppressClick=false});
+canvas.addEventListener("pointerleave",()=>tooltip.style.display="none");
+canvas.addEventListener("click",event=>{if(suppressClick){suppressClick=false;return}const id=hit(event);state.selected=id===state.selected?null:id;tooltip.style.display="none";schedule()});
+canvas.addEventListener("keydown",event=>{if(event.key==="Escape"){state.selected=null;schedule()}else if(event.key==="+"||event.key==="="){event.preventDefault();zoomCentre(1.25)}else if(event.key==="-"){event.preventDefault();zoomCentre(1/1.25)}else if(event.key==="0"){event.preventDefault();resetView()}else if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key)){event.preventDefault();const g=geometry();view.x+=(event.key==="ArrowLeft"?-40:event.key==="ArrowRight"?40:0)/g.scale;view.y+=(event.key==="ArrowUp"?40:event.key==="ArrowDown"?-40:0)/g.scale;tooltip.style.display="none";schedule()}});
+$("zoom-in").addEventListener("click",()=>zoomCentre(1.25));$("zoom-out").addEventListener("click",()=>zoomCentre(1/1.25));$("reset-view").addEventListener("click",resetView);
+$("clear-selection").addEventListener("click",()=>{state.selected=null;schedule()});
+let viewRequest=0;
+$("time-scope").addEventListener("change",async event=>{
+ const request=++viewRequest,all=event.target.value==="all";
+ try {
+  if(all)await ensureArchive();else await ensureFrame(Number(slider.value));
+  if(request!==viewRequest)return;
+  state.allTime=all;state.frame=Number(slider.value);slider.disabled=all;tooltip.style.display="none";schedule();
+ }catch(error){$("time-scope").value=state.allTime?"all":"generation";loadError(error)}
+});
+slider.addEventListener("input",async()=>{
+ const request=++viewRequest,index=Number(slider.value);
+ try{await ensureFrame(index);if(request!==viewRequest)return;state.frame=index;tooltip.style.display="none";schedule()}
+ catch(error){slider.value=String(state.frame);loadError(error)}
+});
+$("archive-edge-limit").addEventListener("change",event=>{
+ const limit=Number(event.target.value);
+ if(Number.isSafeInteger(limit)&&limit>0){state.edgeLimit=limit;schedule();if(profileDialog.open)drawProfile()}
+ else event.target.value=String(state.edgeLimit);
+});
+$("dot-size").addEventListener("input",event=>{state.radius=Number(event.target.value);$("dot-size-value").textContent=`${state.radius} px`;schedule()});
+$("line-size").addEventListener("input",event=>{state.line=Number(event.target.value);$("line-size-value").textContent=`${state.line}×`;schedule()});
+$("hide-singletons").addEventListener("change",event=>{state.hideSingletons=event.target.checked;tooltip.style.display="none";schedule()});
+$("show-true-solutions").addEventListener("change",event=>{state.showTrueSolutions=event.target.checked;schedule()});
+// Shared embedding controls.
+const sharedToggle=$("shared-embedding");
+let sharedCoordinates=DATA.shared_embedding?.candidate_coordinates?DATA.shared_embedding:null;
+let useSharedEmbedding=false,sharedPreference=false,sharedRequest=0;
+const localProjectionText=$("projection").textContent;
+function sharedActive(){return useSharedEmbedding&&!showAlternateSpace&&sharedCoordinates!==null}
+function displayedTrueSolutions(){return sharedActive()&&sharedCoordinates.satisfying_coordinates===null?[]:trueSolutions}
+function reportSharedState(userInitiated=false){if(window.parent!==window)window.parent.postMessage({type:"alice-cooccurrence-shared-state",viewPath:window.location.href.split("#")[0],available:!!DATA.shared_embedding&&!showAlternateSpace,enabled:useSharedEmbedding,preferred:sharedPreference,userInitiated},"*")}
+function updateSharedControls(){
+ sharedToggle.disabled=!DATA.shared_embedding||showAlternateSpace;
+ sharedToggle.checked=sharedPreference;
+ sharedToggle.title=showAlternateSpace?"Shared embedding is available in the algorithm solution space.":DATA.shared_embedding?"Use fixed coordinates and axis bounds shared by every available algorithm for this instance.":"No shared embedding has been generated for this view.";
+ const unsupportedStars=sharedActive()&&sharedCoordinates.satisfying_coordinates===null;
+ $("show-true-solutions").disabled=!trueSolutions.length||unsupportedStars;
+ if(unsupportedStars){state.showTrueSolutions=false;$("show-true-solutions").checked=false}
+ if(sharedActive())$("projection").textContent=`Shared ${DATA.shared_embedding.layout.method==="classical_mds"?"classical MDS":"landmark classical MDS"} of ${DATA.shared_embedding.candidate_count.toLocaleString()} distinct individuals across ${DATA.shared_embedding.algorithm_count} available algorithms for this instance. Fixed shared axes and bounds; individual distance: ${DATA.shared_embedding.layout.individual_distance.replaceAll("_"," ")}.${unsupportedStars?" Solution stars lack native encodings and are unavailable in this layout.":""}`;
+ else if(!showAlternateSpace)$("projection").textContent=localProjectionText;
+ reportSharedState();
+}
+async function setSharedEmbedding(enabled,userInitiated=false){
+ const request=++sharedRequest;
+ sharedPreference=!!enabled;
+ if(userInitiated)reportSharedState(true);
+ updateSharedControls();
+ try{
+  if(enabled&&DATA.shared_embedding&&!showAlternateSpace&&!sharedCoordinates)sharedCoordinates=await loadAsset(DATA.shared_embedding.asset);
+  if(request!==sharedRequest)return;
+  useSharedEmbedding=!!enabled&&!!DATA.shared_embedding&&!showAlternateSpace;
+  updateSharedControls();tooltip.style.display="none";resetView();
+  if(profileDialog.open)drawProfile();
+ }catch(error){if(request===sharedRequest){useSharedEmbedding=false;updateSharedControls();loadError(error)}}
+}
+sharedToggle.addEventListener("change",()=>setSharedEmbedding(sharedToggle.checked,true));
+spaceToggle.addEventListener("click",()=>{if(showAlternateSpace){++sharedRequest;useSharedEmbedding=false}updateSharedControls();resetView();if(!showAlternateSpace&&sharedPreference)setSharedEmbedding(true);if(profileDialog.open)drawProfile()});
+window.addEventListener("message",event=>{if(event.source===window.parent&&event.data?.type==="alice-cooccurrence-shared")setSharedEmbedding(event.data.enabled)});
+updateSharedControls();
+function sharedRequestedByUrl(){return new URLSearchParams(window.location.hash.slice(1)).get("shared-embedding")==="1"}
+window.addEventListener("hashchange",()=>{if(sharedRequestedByUrl())setSharedEmbedding(true)});
+if(sharedRequestedByUrl())setSharedEmbedding(true);
+// End shared embedding controls.
+new ResizeObserver(resize).observe(stage);resize();
+</script></body></html>

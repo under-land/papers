@@ -1,0 +1,110 @@
+{
+  "attractors": [
+    [
+      [
+        0.1001609781855311,
+        0.7698120547689451
+      ],
+      [
+        0.5700655806040812,
+        -0.660248150700264
+      ],
+      [
+        -0.6230307202862575,
+        0.4306535578922392
+      ],
+      [
+        -0.38708382860592855,
+        -0.3579884011042832
+      ],
+      [
+        0.6383268500044292,
+        0.004749798392871096
+      ],
+      [
+        0.9153679270873638,
+        0.769218268576044
+      ],
+      [
+        0.007093319916349591,
+        0.15543820026795138
+      ]
+    ],
+    [
+      [
+        -0.1868589713291127,
+        0.6364605782556741
+      ],
+      [
+        0.31331182050819684,
+        -0.7835753233745297
+      ],
+      [
+        -0.8207260061823873,
+        0.5888336364968114
+      ],
+      [
+        -0.29903798912547763,
+        -0.561280883323708
+      ],
+      [
+        0.6580201160887933,
+        -0.18411756153384407
+      ],
+      [
+        0.7579697686713933,
+        0.7528907870134884
+      ]
+    ]
+  ],
+  "generator": {
+    "original_matlab": "https://github.com/fieldsend/DBMOPP_generator",
+    "package": "desdeo-problem",
+    "source": "https://github.com/industrial-optimization-group/desdeo-problem",
+    "source_commit": "abf4ef6efd6f8a8c8539efacd177bee9cb1df1ed",
+    "version": "1.5.0"
+  },
+  "parameters": {
+    "constraint_type": 0,
+    "k": 2,
+    "n": 10,
+    "ndo": 0,
+    "ndr": 1,
+    "ngp": 1,
+    "nlp": 5,
+    "nm": 10000,
+    "pareto_set_type": 0,
+    "prop_constraint_checker": 0.0,
+    "prop_neutral": 0.0,
+    "vary_objective_scales": false,
+    "vary_sol_density": false
+  },
+  "pi1": [
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true
+  ],
+  "pi2": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false
+  ],
+  "rescale_constant": 0.0,
+  "rescale_multiplier": 1.0,
+  "schema": "alice.dbmopp.type0.v1",
+  "seed": 2026110151
+}

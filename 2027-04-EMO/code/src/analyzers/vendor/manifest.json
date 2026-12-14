@@ -1,0 +1,44 @@
+[
+  {
+    "file": "jspdf-4.2.1.umd.min.js",
+    "sha256": "e6551fcdc32f09d6853b2c5126d18d01d9447e0da618a41a11ebeee0f6c20d54",
+    "source": "https://registry.npmjs.org/jspdf/-/jspdf-4.2.1.tgz",
+    "package": "jspdf",
+    "version": "4.2.1"
+  },
+  {
+    "file": "jspdf-LICENSE.txt",
+    "sha256": "dc388ec35ff463288cdde3588a36fd4ed12a45deff053243b37309acc9ef583b",
+    "source": "https://registry.npmjs.org/jspdf/-/jspdf-4.2.1.tgz",
+    "package": "jspdf",
+    "version": "4.2.1"
+  },
+  {
+    "file": "svg2pdf-2.9.0.umd.min.js",
+    "sha256": "84d81b1e15641abd5249c311eccaed4c51ab4f4083915889be5d279f52bab3bf",
+    "source": "https://registry.npmjs.org/svg2pdf.js/-/svg2pdf.js-2.9.0.tgz",
+    "package": "svg2pdf.js",
+    "version": "2.9.0"
+  },
+  {
+    "file": "svg2pdf-LICENSE.txt",
+    "sha256": "04db7fb792d065c8c9a0e3a7a8255cd36e32b263ca023cbea10daee4a45132b8",
+    "source": "https://registry.npmjs.org/svg2pdf.js/-/svg2pdf.js-2.9.0.tgz",
+    "package": "svg2pdf.js",
+    "version": "2.9.0"
+  },
+  {
+    "file": "opentype-2.0.0.min.js",
+    "sha256": "b39d7bf9661481cec5c118a0d92b02951171d99c30d4d11252a72ecb0285439e",
+    "source": "https://registry.npmjs.org/opentype.js/-/opentype.js-2.0.0.tgz",
+    "package": "opentype.js",
+    "version": "2.0.0"
+  },
+  {
+    "file": "opentype-LICENSE.txt",
+    "sha256": "a5b87c9bc191e7f9c06b07bd7cbbed3ed846dfdb50e859484b2c245aa1ab2e61",
+    "source": "https://registry.npmjs.org/opentype.js/-/opentype.js-2.0.0.tgz",
+    "package": "opentype.js",
+    "version": "2.0.0"
+  }
+]
